@@ -1,7 +1,19 @@
-# 🚗 Tolga Oto Boya — Kurumsal Web Sitesi
+<p align="center">
+  <img src="icons/icon-192.png" width="120" alt="Tolga Oto Boya logosu">
+</p>
 
-> Profesyonel araç boyama ve oto detay hizmetleri için hazırlanmış modern, tek sayfalık kurumsal web sitesi.  
-> **3.Sanayi, Zeybek, 1518. Sk. No:15 — 09100 Efeler / Aydın**
+<h1 align="center">Tolga Oto Boya — Kurumsal Web Sitesi</h1>
+
+<p align="center">
+  Profesyonel araç boyama ve oto detay hizmetleri için hazırlanmış modern, tek sayfalık kurumsal web sitesi.<br>
+  <b>3.Sanayi, Zeybek, 1518. Sk. No:15 — 09100 Efeler / Aydın</b>
+</p>
+
+<p align="center">
+  <a href="https://tolga-oto-boya-website.vercel.app"><b>🌐 Canlı Siteyi Görüntüle → tolga-oto-boya-website.vercel.app</b></a>
+</p>
+
+[![Canlı Site](https://img.shields.io/badge/Canl%C4%B1_Site-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://tolga-oto-boya-website.vercel.app)
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
@@ -15,6 +27,7 @@
 
 ## 📋 İçindekiler
 
+- [Canlı Site](#-canlı-site)
 - [Proje Hakkında](#-proje-hakkında)
 - [Uygulama Turu](#-uygulama-turu)
 - [Mobil Görünüm](#-mobil-görünüm)
@@ -25,6 +38,14 @@
 - [Galeriye Yeni Fotoğraf Ekleme](#️-galeriye-yeni-fotoğraf-ekleme)
 - [İletişim & Sosyal Medya](#-iletişim--sosyal-medya)
 - [Geliştirici](#-geliştirici)
+
+---
+
+## 🌐 Canlı Site
+
+Site Vercel üzerinde yayında: **[https://tolga-oto-boya-website.vercel.app](https://tolga-oto-boya-website.vercel.app)**
+
+`main` dalına gönderilen her değişiklik Vercel tarafından otomatik olarak yeniden yayınlanır.
 
 ---
 
@@ -42,7 +63,7 @@ Ziyaretçinin sayfayı yukarıdan aşağıya kaydırırken gördüğü bölümle
 
 ### 1. Karşılama (Hero) — `#hero`
 
-Sayfa açıldığında ziyaretçiyi büyük **TOLGA OTO BOYA** başlığı, kısa bir tanıtım metni ve iki eylem butonu karşılar: **Bize Ulaşın** doğrudan iletişim bölümüne, **Çalışmalarımız** galeriye kaydırır. Altında *500+ Mutlu Müşteri · 10+ Yıl Deneyim · %100 Memnuniyet* istatistikleri yer alır. Üstteki sabit menü, sayfa boyunca her bölüme tek tıkla ulaşmayı sağlar.
+Sayfa açıldığında ziyaretçiyi **Tolga Oto Boya logosu**, büyük **TOLGA OTO BOYA** başlığı, kısa bir tanıtım metni ve iki eylem butonu karşılar: **Bize Ulaşın** doğrudan iletişim bölümüne, **Çalışmalarımız** galeriye kaydırır. Altında *500+ Mutlu Müşteri · 10+ Yıl Deneyim · %100 Memnuniyet* istatistikleri yer alır. Üstteki sabit menü, sayfa boyunca her bölüme tek tıkla ulaşmayı sağlar.
 
 ### 2. Tanıtım Videosu — `#video`
 
@@ -118,6 +139,8 @@ Site telefon ekranlarına göre yeniden düzenlenir: üst menü **hamburger men�
 
 | Özellik | Açıklama |
 |---------|----------|
+| 🏷️ **Site Simgesi (Favicon)** | Tarayıcı sekmesi, iOS ana ekranı ve Android için simgeler + `site.webmanifest` |
+| 🔗 **Paylaşım Önizlemesi** | WhatsApp / Instagram / Facebook'ta link paylaşıldığında logolu önizleme (Open Graph) |
 | 🌑 **Dark Tema** | Kırmızı (`#cc0000`) & siyah (`#0a0a0a`) kurumsal renk paleti |
 | 📱 **Tam Responsive** | Mobil (≤600px), tablet (≤900px) ve masaüstü için CSS Grid & Flexbox |
 | 🖼️ **Lightbox Galeri** | Kategori filtrelemeli, klavye & dokunmatik kaydırma destekli |
@@ -152,8 +175,20 @@ Site telefon ekranlarına göre yeniden düzenlenir: üst menü **hamburger men�
 TolgaOtoBoya-Website/
 │
 ├── index.html              # Ana sayfa — tüm HTML yapısı + inline CSS + JS
+├── favicon.ico             # Klasik tarayıcı simgesi (16/32/48 px)
+├── site.webmanifest        # Ana ekrana ekleme (PWA) bilgileri
+│
+├── icons/                  # Site simgeleri
+│   ├── favicon.svg         # Vektörel sekme simgesi
+│   ├── favicon-32x32.png
+│   ├── apple-touch-icon.png# iOS ana ekran simgesi (180 px)
+│   ├── icon-192.png        # Android simgesi
+│   └── icon-512.png        # Android / PWA büyük simge
 │
 ├── images/                 # Galeri ve ek görseller (.jpeg)
+│   ├── logo.jpg            # Hero bölümündeki logo
+│   ├── og-image.jpg        # Sosyal medya paylaşım görseli (1200×630)
+│   └── video-kapak.jpg     # Video yüklenene kadar gösterilen kapak
 ├── videos/                 # Atölye tanıtım videoları
 │   ├── tanitim-video-1.mp4 # Yedek kaynak
 │   └── tanitim-video-2.mp4 # Ana kaynak (öncelikli)
@@ -179,6 +214,8 @@ cd TolgaOtoBoya-Website
 #    — ya da VS Code Live Server eklentisi ile çalıştırın (önerilir, port 5501)
 ```
 
+Yayındaki sürüm için: **https://tolga-oto-boya-website.vercel.app**
+
 ---
 
 ## 🖼️ Galeriye Yeni Fotoğraf Ekleme
@@ -188,7 +225,7 @@ cd TolgaOtoBoya-Website
 
 ```html
 <div class="gallery-item reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
-  <img src="images/galeri-25.jpeg" alt="Pasta Cila Sonrası" loading="lazy">
+  <img src="images/galeri-25.jpeg" alt="Pasta Cila — Sonrası" loading="lazy">
   <div class="gallery-overlay">
     <div><span class="gallery-tag">Pasta Cila</span>
       <div class="gallery-label">Pasta Cila — Sonrası</div>
@@ -213,6 +250,7 @@ cd TolgaOtoBoya-Website
 | 💬 **WhatsApp** | [Mesaj Gönder](https://wa.me/905059688509?text=Merhaba%2C%20Tolga%20Oto%20Boya%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.) |
 | 📸 **Instagram** | [@tolga.camoglu](https://www.instagram.com/tolga.camoglu) |
 | 🕐 **Çalışma Saatleri** | Pzt – Cmt: 08:30 – 19:00 · Pazar: Kapalı |
+| 🌐 **Web Sitesi** | [tolga-oto-boya-website.vercel.app](https://tolga-oto-boya-website.vercel.app) |
 
 ---
 
