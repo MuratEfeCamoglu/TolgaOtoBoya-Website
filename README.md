@@ -5,21 +5,20 @@
 <h1 align="center">Tolga Oto Boya — Kurumsal Web Sitesi</h1>
 
 <p align="center">
-  Profesyonel araç boyama ve oto detay hizmetleri için hazırlanmış modern, tek sayfalık kurumsal web sitesi.<br>
-  <b>3.Sanayi, Zeybek, 1518. Sk. No:15 — 09100 Efeler / Aydın</b>
+  Aydın Efeler'deki Tolga Oto Boya atölyesinin modern, minimalist ve animasyonlu tek sayfalık web sitesi.<br>
+  <b>3. Sanayi, Zeybek, 1518. Sk. No:15 — 09100 Efeler / Aydın</b>
 </p>
 
 <p align="center">
   <a href="https://tolga-oto-boya-website.vercel.app"><b>🌐 Canlı Siteyi Görüntüle → tolga-oto-boya-website.vercel.app</b></a>
 </p>
 
-[![Canlı Site](https://img.shields.io/badge/Canl%C4%B1_Site-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://tolga-oto-boya-website.vercel.app)
-
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Google Fonts](https://img.shields.io/badge/Google_Fonts-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://fonts.google.com/)
-[![Google Maps](https://img.shields.io/badge/Google_Maps-4285F4?style=for-the-badge&logo=google-maps&logoColor=white)](https://maps.google.com)
+<p align="center">
+  <a href="https://tolga-oto-boya-website.vercel.app"><img src="https://img.shields.io/badge/Canl%C4%B1_Site-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Canlı Site"></a>
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+</p>
 
 ![Tolga Oto Boya — Ana sayfa](docs/screenshots/01-hero.jpg)
 
@@ -29,21 +28,22 @@
 
 - [Canlı Site](#-canlı-site)
 - [Proje Hakkında](#-proje-hakkında)
-- [Uygulama Turu](#-uygulama-turu)
+- [Tasarım Dili](#-tasarım-dili)
+- [Animasyonlar](#-animasyonlar)
+- [Sayfa Turu](#-sayfa-turu)
 - [Mobil Görünüm](#-mobil-görünüm)
-- [Özellikler](#-özellikler)
 - [Teknolojiler](#️-teknolojiler)
 - [Proje Yapısı](#-proje-yapısı)
 - [Kurulum](#-kurulum)
 - [Galeriye Yeni Fotoğraf Ekleme](#️-galeriye-yeni-fotoğraf-ekleme)
-- [İletişim & Sosyal Medya](#-iletişim--sosyal-medya)
+- [İletişim](#-iletişim)
 - [Geliştirici](#-geliştirici)
 
 ---
 
 ## 🌐 Canlı Site
 
-Site Vercel üzerinde yayında: **[https://tolga-oto-boya-website.vercel.app](https://tolga-oto-boya-website.vercel.app)**
+Site Vercel üzerinde yayında: **[tolga-oto-boya-website.vercel.app](https://tolga-oto-boya-website.vercel.app)**
 
 `main` dalına gönderilen her değişiklik Vercel tarafından otomatik olarak yeniden yayınlanır.
 
@@ -51,121 +51,133 @@ Site Vercel üzerinde yayında: **[https://tolga-oto-boya-website.vercel.app](ht
 
 ## 📌 Proje Hakkında
 
-**Tolga Oto Boya**, 10+ yıllık deneyimiyle Aydın'da profesyonel araç boyama ve oto detay hizmetleri sunan bir atölyenin kurumsal tanıtım sitesidir. Site; sunulan hizmetleri, atölyede yapılmış gerçek işlerin fotoğraflarını, tanıtım videosunu ve doğrudan iletişim kanallarını tek sayfada bir araya getirir.
+**Tolga Oto Boya**, 10 yılı aşkın deneyimiyle Aydın'da oto boya, pasta cila, boya koruma ve far temizleme hizmeti veren bir atölyedir. Bu site; hizmetleri, atölyede yapılmış gerçek işlerin fotoğraflarını, tanıtım videosunu ve iletişim kanallarını tek sayfada toplar.
 
-Herhangi bir framework veya build aracı **gerektirmez** — tamamen saf HTML, CSS ve JavaScript ile, tek bir `index.html` dosyasında geliştirilmiştir. Mobil, tablet ve masaüstü cihazlarda eksiksiz çalışır.
+- Framework veya build aracı **yoktur**: tamamı tek bir `index.html` dosyasında saf HTML, CSS ve JavaScript ile yazılmıştır.
+- Telefon, tablet ve masaüstünde eksiksiz çalışır.
+- Hareket azaltmayı tercih eden ziyaretçiler için (işletim sistemindeki *"hareketi azalt"* ayarı) tüm animasyonlar otomatik olarak kapanır.
 
 ---
 
-## 🧭 Uygulama Turu
+## 🎨 Tasarım Dili
 
-Ziyaretçinin sayfayı yukarıdan aşağıya kaydırırken gördüğü bölümler:
+Tasarım, bir boya atölyesinin kendi dünyasından ilham alır: **astar grisi** bir zemin, **şeker kırmızısı** marka rengi ve parlak vernik yüzeylerinde kayan ışık.
 
-### 1. Karşılama (Hero) — `#hero`
+| Renk | Kod | Kullanıldığı yer |
+|------|-----|------------------|
+| Astar grisi | `#e9eaec` | Sayfa zemini |
+| Açık panel | `#f7f7f8` | Hizmetler, Neden biz, kartlar |
+| Grafit | `#15171a` | Metin, koyu butonlar |
+| Şeker kırmızı | `#d7141f` | Marka rengi, vurgular, butonlar |
+| Koyu lak | `#0e1013` | Video bölümü ve alt bilgi |
+| Far ışığı | `#f2c14e` | Far temizleme kartı |
 
-Sayfa açıldığında ziyaretçiyi **Tolga Oto Boya logosu**, büyük **TOLGA OTO BOYA** başlığı, kısa bir tanıtım metni ve iki eylem butonu karşılar: **Bize Ulaşın** doğrudan iletişim bölümüne, **Çalışmalarımız** galeriye kaydırır. Altında *500+ Mutlu Müşteri · 10+ Yıl Deneyim · %100 Memnuniyet* istatistikleri yer alır. Üstteki sabit menü, sayfa boyunca her bölüme tek tıkla ulaşmayı sağlar.
+- **Yazı tipi:** [Archivo](https://fonts.google.com/specimen/Archivo) (değişken genişlik). Başlıklar genişletilmiş (%125) ve kalın, gövde metni normal genişlikte kullanılır. Tek yazı ailesi, iki farklı karakter.
+- **Minimalizm:** Bol boşluk, az çizgi, büyük tipografi. Her bölümde tek bir öne çıkan öğe vardır.
+- **Boya kartelası:** Hizmetler, bir boya renk kartelası gibi dört renkli şerit olarak gösterilir; seçilen şerit genişleyip ayrıntıları açar.
 
-### 2. Tanıtım Videosu — `#video`
+---
 
-Atölyenin tanıtım videosu, sitenin kendi video oynatıcısıyla oynatılır (ek eklenti gerekmez). Yanında atölyenin öne çıkan dört vaadi listelenir.
+## ✨ Animasyonlar
 
-![Tanıtım videosu bölümü](docs/screenshots/02-video.jpg)
+| Animasyon | Nerede | Açıklama |
+|-----------|--------|----------|
+| 🖌️ **Fırça darbesi** | Giriş | Başlık satırları aşağıdan yükselir, altına kırmızı bir fırça darbesi kendini çizer |
+| ✨ **Vernik parlaması** | Logo kartı, hizmet şeritleri, galeri | Boyalı yüzeyde kayan ışık efekti |
+| 🧭 **3B eğim** | Logo kartı | Fare hareketine göre kart üç boyutlu olarak eğilir |
+| 🔢 **Sayaçlar** | Giriş | 500+, 10+ ve %100 değerleri sıfırdan sayarak yükselir |
+| 🟢 **Açık / kapalı rozeti** | Giriş | Türkiye saatine göre atölyenin o an açık olup olmadığını gösterir |
+| 🎞️ **Kayan yazı bandı** | Girişin altı | Hizmet adları eğik kırmızı bantta sonsuz döngüde kayar (üzerine gelince durur) |
+| 🎨 **Kartela akordeonu** | Hizmetler | Üzerine gelinen / dokunulan renk şeridi genişler, simgesi döner, ayrıntılar belirir |
+| 📝 **Kelime kelime başlıklar** | Tüm bölüm başlıkları | Başlıklar kaydırınca kelime kelime aşağıdan yükselir |
+| 🎭 **Maske açılışı** | Galeri, video, harita | Fotoğrafların üstündeki örtü bant gibi kalkar, fotoğraf hafifçe yakınlaşarak yerine oturur |
+| 🔀 **FLIP filtre** | Galeri | Filtre değişince fotoğraflar yeni yerlerine kayarak geçer |
+| 🔍 **Görüntüleyici** | Galeri | Fotoğraf büyüyerek açılır, geçişler yumuşak solma ile olur |
+| ✍️ **Kendini çizen simgeler** | Neden biz, video | Çizgi simgeler ve tik işaretleri ekrana girince çizilir |
+| ⭕ **İlerleme halkası** | Yukarı dön butonu | Butonun çevresindeki halka sayfanın ne kadarının okunduğunu gösterir |
+| 📱 **Dairesel menü** | Mobil | Menü sağ üstten daire şeklinde açılır, bağlantılar sırayla belirir |
+| 🔠 **Harf animasyonu** | Alt bilgi | Büyük "Tolga Oto Boya" yazısının harfleri üzerine gelince kırmızıya döner |
 
-### 3. Hizmetlerimiz — `#hizmetler`
+Animasyonların tamamı CSS ve tarayıcının kendi API'leri (IntersectionObserver, Web Animations) ile yazılmıştır; harici kütüphane kullanılmaz.
 
-Atölyenin dört ana hizmeti kartlar halinde anlatılır. Her kart kısa bir açıklama ve o hizmetin kapsamındaki işlemleri içerir.
+---
+
+## 🧭 Sayfa Turu
+
+### 1. Giriş — `#hero`
+
+Büyük **Tolga Oto Boya** başlığı, logo kartı, açık/kapalı rozeti ve iki eylem: **Hemen ara** (telefonda doğrudan arama başlatır) ve **Çalışmaları gör**. Altında sayaçlar ve kayan hizmet bandı yer alır.
+
+### 2. Hizmetlerimiz — `#hizmetler`
+
+Dört hizmet, renk kartelası şeritleri olarak gösterilir: **Oto boya** (kırmızı), **Boya koruma** (grafit), **Pasta cila** (metalik gümüş), **Far temizleme** (far ışığı sarısı). Masaüstünde üzerine gelinen şerit genişler; mobilde tüm şeritler alt alta açık durur. Klavyeyle ok tuşlarıyla gezilebilir.
 
 ![Hizmetler bölümü](docs/screenshots/03-hizmetler.jpg)
 
-| # | Hizmet | Öne Çıkan Detaylar |
-|---|--------|--------------------|
-| 01 | **Oto Boya** | Tam karoser & parça boya, kaporta düzleştirme, orijinal renk eşleştirme, UV dayanımlı boya |
-| 02 | **Boya Koruma** | Seramik kaplama, PPF (Boya Koruma Filmi), nano teknoloji koruma, UV & asit yağmur koruması |
-| 03 | **Pasta Cila** | Makine pastası, tek & çift aşamalı polish, swirl çizik giderme, iç-dış detay temizlik |
-| 04 | **Far Temizleme** | Mekanik zımpara & polish, UV kaplama ile koruma, sararma giderme, uzun süreli şeffaflık |
+### 3. Atölyemizi tanıyın — `#video`
 
-### 4. Çalışmalarımız (Galeri) — `#galeri`
+Atölyenin tanıtım videosu ve öne çıkan dört vaat.
 
-Atölyede yapılmış gerçek işlerin fotoğrafları. Üstteki butonlarla galeri **hizmet türüne göre filtrelenir**: Tümü, Oto Boya, Pasta Cila, Boya Koruma, Far Temizleme.
+![Video bölümü](docs/screenshots/02-video.jpg)
 
-| Tüm çalışmalar | "Far Temizleme" filtresi seçili |
+### 4. Çalışmalarımız — `#galeri`
+
+Atölyede yapılmış gerçek işlerin fotoğrafları. Üstteki butonlarla **hizmet türüne göre filtrelenir**: Tümü, Oto boya, Pasta cila, Boya koruma, Far temizleme.
+
+| Tüm çalışmalar | "Far temizleme" filtresi |
 |:---:|:---:|
-| ![Galeri — tümü](docs/screenshots/04-galeri.jpg) | ![Galeri — far temizleme filtresi](docs/screenshots/05-galeri-filtre.jpg) |
+| ![Galeri](docs/screenshots/04-galeri.jpg) | ![Galeri — far temizleme](docs/screenshots/05-galeri-filtre.jpg) |
 
-Bir fotoğrafa tıklandığında **tam ekran görüntüleyici (lightbox)** açılır. Burada:
+Bir fotoğrafa tıklanınca **tam ekran görüntüleyici** açılır:
 
-- `←` / `→` butonları veya klavye ok tuşlarıyla fotoğraflar arasında geçiş yapılır (yalnızca seçili filtredeki fotoğraflar arasında),
-- mobilde parmakla sağa/sola kaydırılır,
-- `Esc` tuşu, `✕` butonu veya fotoğrafın dışına tıklama ile kapatılır.
+- `←` / `→` butonları, klavye ok tuşları veya mobilde parmakla kaydırma ile fotoğraflar arasında geçilir (yalnızca seçili filtredekiler arasında),
+- altta fotoğrafın açıklaması ve sırası (ör. `2 / 16`) görünür,
+- `Esc`, `✕` butonu veya fotoğrafın dışına tıklama ile kapanır.
 
-![Lightbox görüntüleyici](docs/screenshots/06-lightbox.jpg)
+![Görüntüleyici](docs/screenshots/06-lightbox.jpg)
 
-### 5. Neden Biz? — `#neden-biz`
+### 5. Neden Tolga Oto Boya? — `#neden-biz`
 
-Atölyeyi rakiplerinden ayıran altı özellik: deneyim, profesyonel ekipman, renk garantisi, hızlı teslimat, kalite güvencesi ve kolay ulaşılabilir konum.
+Atölyeyi öne çıkaran altı özellik: deneyim, profesyonel ekipman, renk garantisi, zamanında teslim, kaliteli malzeme ve kolay ulaşım.
 
-![Neden Biz bölümü](docs/screenshots/07-neden-biz.jpg)
+![Neden biz bölümü](docs/screenshots/07-neden-biz.jpg)
 
-### 6. İletişim — `#iletisim`
+### 6. Bize ulaşın — `#iletisim`
 
-Müşterinin atölyeye ulaşması için gereken her şey tek yerde:
-
-- **Adres** kartı Google Maps'te yol tarifini açar,
-- **Telefon** kartı mobilde doğrudan arama başlatır,
-- **WhatsApp** kartı hazır bir mesajla ("Merhaba, Tolga Oto Boya hakkında bilgi almak istiyorum.") sohbet açar,
-- çalışma saatleri, Instagram / WhatsApp butonları ve gömülü **Google Haritası** yer alır.
+Dev boyutta, tıklanınca arama başlatan telefon numarası; adres (Google Maps yol tarifi), WhatsApp (hazır mesajla), Instagram ve çalışma saatleri. Yanında gömülü **Google Haritası** yer alır (üzerine gelince renklenir).
 
 ![İletişim bölümü](docs/screenshots/08-iletisim.jpg)
 
-### 7. Alt Bilgi (Footer)
+### 7. Alt bilgi
 
-Logo, adres, sosyal medya kısayolları ve telif satırı (yıl otomatik güncellenir). Sayfa boyunca sağ altta sabit **Instagram** ve **WhatsApp** butonları, 400px kaydırmadan sonra sol altta **Yukarı Dön** butonu görünür.
+Büyük çizgisel "Tolga Oto Boya" yazısı, telif satırı (yıl otomatik güncellenir), geliştirici bağlantısı ve sosyal medya kısayolları. Sayfa kaydırıldığında sağ altta **Instagram** ve **WhatsApp**, sol altta ilerleme halkalı **Yukarı dön** butonu belirir.
 
-![Footer](docs/screenshots/09-footer.jpg)
+![Alt bilgi](docs/screenshots/09-footer.jpg)
 
 ---
 
 ## 📱 Mobil Görünüm
 
-Site telefon ekranlarına göre yeniden düzenlenir: üst menü **hamburger menüye** dönüşür, kartlar ve galeri tek sütuna iner.
+Telefonda logo kartı başlığın üstüne geçer, menü tam ekran koyu bir panele dönüşür, hizmet şeritleri ve galeri tek sütuna iner.
 
-| Ana sayfa | Açık menü | Galeri |
+| Giriş | Açık menü | Galeri |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/10-mobil-hero.jpg" width="240" alt="Mobil ana sayfa"> | <img src="docs/screenshots/11-mobil-menu.jpg" width="240" alt="Mobil menü"> | <img src="docs/screenshots/12-mobil-galeri.jpg" width="240" alt="Mobil galeri"> |
-
----
-
-## ✨ Özellikler
-
-| Özellik | Açıklama |
-|---------|----------|
-| 🏷️ **Site Simgesi (Favicon)** | Tarayıcı sekmesi, iOS ana ekranı ve Android için simgeler + `site.webmanifest` |
-| 🔗 **Paylaşım Önizlemesi** | WhatsApp / Instagram / Facebook'ta link paylaşıldığında logolu önizleme (Open Graph) |
-| 🌑 **Dark Tema** | Kırmızı (`#cc0000`) & siyah (`#0a0a0a`) kurumsal renk paleti |
-| 📱 **Tam Responsive** | Mobil (≤600px), tablet (≤900px) ve masaüstü için CSS Grid & Flexbox |
-| 🖼️ **Lightbox Galeri** | Kategori filtrelemeli, klavye & dokunmatik kaydırma destekli |
-| 🎬 **Video Bölümü** | Atölye tanıtım videosu gömülü `<video>` oynatıcı ile |
-| 🍔 **Hamburger Menü** | Mobil için animasyonlu açılır menü (`Esc` ile kapanır) |
-| 👁️ **Scroll Reveal** | `IntersectionObserver` ile kaydırıldıkça beliren bölümler |
-| ⬆️ **Yukarı Dön Butonu** | 400px kaydırma sonrası görünen, sol alt köşede sabit buton |
-| 📍 **Google Maps** | Atölye konumu gömülü harita ile (Efeler/Aydın) |
-| 💬 **WhatsApp Hızlı Mesaj** | Hazır mesaj metniyle doğrudan WhatsApp sohbeti açar |
-| 📸 **Floating Instagram & WhatsApp** | Sağ alt köşede sabit sosyal medya butonları |
-| ⌨️ **Klavye Erişilebilirliği** | Galeri öğeleri `Enter`/`Space` ile açılır; lightbox `Esc`, `←`, `→` destekler |
+| <img src="docs/screenshots/10-mobil-hero.jpg" width="240" alt="Mobil giriş"> | <img src="docs/screenshots/11-mobil-menu.jpg" width="240" alt="Mobil menü"> | <img src="docs/screenshots/12-mobil-galeri.jpg" width="240" alt="Mobil galeri"> |
 
 ---
 
 ## 🛠️ Teknolojiler
 
-| Teknoloji | Detay | Kullanım Amacı |
-|-----------|-------|----------------|
-| **HTML5** | Semantic — `<section>`, `<nav>`, `<footer>` | Sayfa yapısı, SEO, erişilebilirlik |
-| **CSS3** | Vanilla CSS (Grid, Flexbox, Custom Properties) | Tüm stiller, animasyonlar, responsive |
-| **JavaScript** | ES6+ | Galeri, lightbox, menü, reveal |
-| **Google Fonts** | Bebas Neue · Barlow · Barlow Condensed | Başlık ve gövde tipografisi |
-| **Google Maps Embed** | iframe | Konum haritası |
-| **IntersectionObserver API** | Native browser API | Scroll reveal |
-| **Touch Events API** | Native browser API | Lightbox'ta mobil kaydırma (swipe) |
+| Teknoloji | Kullanım |
+|-----------|----------|
+| **HTML5** | Anlamsal yapı (`header`, `main`, `section`, `figure`, `footer`), erişilebilirlik etiketleri |
+| **CSS3** | Grid, Flexbox, değişkenler, `clip-path`, keyframe animasyonları, `prefers-reduced-motion` |
+| **JavaScript (ES6+)** | Galeri filtresi, görüntüleyici, kartela, sayaçlar, menü |
+| **IntersectionObserver** | Kaydırınca beliren öğeler, aktif menü bağlantısı |
+| **Web Animations API** | Galeri filtresindeki FLIP geçişleri |
+| **Google Fonts — Archivo** | Değişken genişlikli tek yazı ailesi |
+| **Google Maps Embed** | Konum haritası |
+| **Open Graph + Web Manifest** | Paylaşım önizlemesi, ana ekrana ekleme simgeleri |
 
 ---
 
@@ -174,83 +186,77 @@ Site telefon ekranlarına göre yeniden düzenlenir: üst menü **hamburger men�
 ```
 TolgaOtoBoya-Website/
 │
-├── index.html              # Ana sayfa — tüm HTML yapısı + inline CSS + JS
+├── index.html              # Tüm site: HTML + CSS + JavaScript
 ├── favicon.ico             # Klasik tarayıcı simgesi (16/32/48 px)
-├── site.webmanifest        # Ana ekrana ekleme (PWA) bilgileri
+├── site.webmanifest        # Ana ekrana ekleme bilgileri
 │
 ├── icons/                  # Site simgeleri
-│   ├── favicon.svg         # Vektörel sekme simgesi
+│   ├── favicon.svg         # Vektörel sekme simgesi (menüdeki logo da bu)
 │   ├── favicon-32x32.png
-│   ├── apple-touch-icon.png# iOS ana ekran simgesi (180 px)
+│   ├── apple-touch-icon.png   # iOS ana ekran simgesi (180 px)
 │   ├── icon-192.png        # Android simgesi
-│   └── icon-512.png        # Android / PWA büyük simge
+│   └── icon-512.png        # Android büyük simge
 │
-├── images/                 # Galeri ve ek görseller (.jpeg)
-│   ├── logo.jpg            # Hero bölümündeki logo
+├── images/                 # Fotoğraflar
+│   ├── logo.jpg            # Giriş bölümündeki logo kartı
 │   ├── og-image.jpg        # Sosyal medya paylaşım görseli (1200×630)
-│   └── video-kapak.jpg     # Video yüklenene kadar gösterilen kapak
-├── videos/                 # Atölye tanıtım videoları
-│   ├── tanitim-video-1.mp4 # Yedek kaynak
-│   └── tanitim-video-2.mp4 # Ana kaynak (öncelikli)
+│   ├── video-kapak.jpg     # Video yüklenene kadar görünen kapak
+│   └── galeri-*.jpeg       # Galeri fotoğrafları
 │
-├── docs/screenshots/       # README'deki ekran görüntüleri
-└── tolga oto boya.txt      # Proje istek notları
+├── videos/                 # Tanıtım videoları
+│   ├── tanitim-video-2.mp4 # Ana kaynak
+│   └── tanitim-video-1.mp4 # Yedek kaynak
+│
+├── docs/screenshots/       # README ekran görüntüleri
+└── tolga oto boya.txt      # İlk proje istek notları
 ```
 
 ---
 
 ## 🚀 Kurulum
 
-Herhangi bir bağımlılık kurulumu veya build adımı **gerekmez**.
+Kurulacak bağımlılık veya build adımı **yoktur**.
 
 ```bash
-# 1. Depoyu klonlayın
 git clone https://github.com/MuratEfeCamoglu/TolgaOtoBoya-Website.git
-
-# 2. Proje klasörüne girin
-cd TolgaOtoBoya-Website
-
-# 3. index.html'i doğrudan tarayıcıda açın
-#    — ya da VS Code Live Server eklentisi ile çalıştırın (önerilir, port 5501)
 ```
 
-Yayındaki sürüm için: **https://tolga-oto-boya-website.vercel.app**
+```bash
+cd TolgaOtoBoya-Website
+```
+
+Ardından `index.html` dosyasını tarayıcıda açın ya da VS Code **Live Server** eklentisiyle çalıştırın (ayarlarda port 5501). Yayındaki sürüm: **[tolga-oto-boya-website.vercel.app](https://tolga-oto-boya-website.vercel.app)**
 
 ---
 
 ## 🖼️ Galeriye Yeni Fotoğraf Ekleme
 
-1. Fotoğrafı `images/` klasörüne kopyalayın (örn. `images/galeri-25.jpeg`).
-2. `index.html` içinde `<div class="gallery-grid">` bloğuna mevcut bir öğeyi kopyalayıp düzenleyin:
+1. Fotoğrafı `images/` klasörüne kopyalayın (ör. `images/galeri-25.jpeg`).
+2. `index.html` içinde `<div class="gallery-grid" id="gallery">` bloğuna şu kalıbı ekleyin:
 
 ```html
-<div class="gallery-item reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
-  <img src="images/galeri-25.jpeg" alt="Pasta Cila — Sonrası" loading="lazy">
-  <div class="gallery-overlay">
-    <div><span class="gallery-tag">Pasta Cila</span>
-      <div class="gallery-label">Pasta Cila — Sonrası</div>
-    </div>
-  </div>
-  <div class="gallery-zoom">🔍</div>
-</div>
+<figure class="gallery-item clip sheen" data-category="pasta-cila">
+  <img src="images/galeri-25.jpeg" alt="Volkswagen Golf, pasta cila sonrası" loading="lazy">
+  <figcaption><small>Pasta cila</small>Volkswagen Golf, pasta cila sonrası</figcaption>
+</figure>
 ```
 
-- `data-category` filtre butonunu belirler: `oto-boya`, `pasta-cila`, `boya-koruma` veya `far-temizleme`.
-- `alt` metni lightbox'ta fotoğrafın altında başlık olarak görünür.
-- Kartı büyütmek için sınıfa `tall` (iki satır yüksek) veya `wide` (iki sütun geniş) ekleyebilirsiniz.
+- `data-category`, fotoğrafın hangi filtrede görüneceğini belirler: `oto-boya`, `pasta-cila`, `boya-koruma` veya `far-temizleme`.
+- `figcaption` içindeki metin fotoğrafın üzerinde ve görüntüleyicide açıklama olarak görünür; `alt` metni ekran okuyucular içindir.
+- Kartı büyütmek için sınıfa `tall` (iki satır yüksek, dikey fotoğraflar için) veya `wide` (iki sütun geniş, yatay fotoğraflar için) ekleyebilirsiniz. Galeri boşlukları otomatik doldurur.
 
 ---
 
-## 📞 İletişim & Sosyal Medya
+## 📞 İletişim
 
-| Kanal | Bilgi / Link |
-|-------|-------------|
-| 📍 **Adres** | [3.Sanayi, Zeybek, 1518. Sk. No:15, 09100 Efeler / Aydın](https://maps.google.com/?q=3.+Sanayi+Zeybek+1518.+Sk.+No:15+Efeler+Aydin) |
+| Kanal | Bilgi |
+|-------|-------|
+| 🌐 **Web sitesi** | [tolga-oto-boya-website.vercel.app](https://tolga-oto-boya-website.vercel.app) |
+| 📍 **Adres** | [3. Sanayi, Zeybek, 1518. Sk. No:15, 09100 Efeler / Aydın](https://maps.google.com/?q=3.+Sanayi+Zeybek+1518.+Sk.+No:15+Efeler+Aydin) |
 | 📞 **Telefon** | [0505 968 85 09](tel:+905059688509) |
-| 💬 **WhatsApp** | [Mesaj Gönder](https://wa.me/905059688509?text=Merhaba%2C%20Tolga%20Oto%20Boya%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.) |
+| 💬 **WhatsApp** | [Mesaj gönder](https://wa.me/905059688509?text=Merhaba%2C%20Tolga%20Oto%20Boya%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.) |
 | 📸 **Instagram** | [@tolga.camoglu](https://www.instagram.com/tolga.camoglu) |
-| 🕐 **Çalışma Saatleri** | Pzt – Cmt: 08:30 – 19:00 · Pazar: Kapalı |
-| 🌐 **Web Sitesi** | [tolga-oto-boya-website.vercel.app](https://tolga-oto-boya-website.vercel.app) |
+| 🕐 **Çalışma saatleri** | Pazartesi – Cumartesi 08:30 – 19:00 · Pazar kapalı |
 
 ---
 

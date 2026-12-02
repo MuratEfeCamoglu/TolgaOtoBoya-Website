@@ -4,8 +4,8 @@
   "description": "Aydın Efeler'de profesyonel oto boya, pasta cila, boya koruma ve far temizleme.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#e9eaec",
+  "theme_color": "#e9eaec",
   "lang": "tr",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
