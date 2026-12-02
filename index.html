@@ -4,8 +4,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tolga Oto Boya | Profesyonel Araç Boyama &amp; Detay</title>
+  <title>Tolga Oto Boya | Profesyonel Araç Boyama &amp; Detay — Efeler / Aydın</title>
+  <meta name="description"
+    content="Tolga Oto Boya — Aydın Efeler 3. Sanayi'de profesyonel oto boya, pasta cila, boya koruma (seramik, PPF) ve far temizleme hizmetleri. 10+ yıl deneyim.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://tolga-oto-boya-website.vercel.app/">
+
+  <!-- Site simgeleri (favicon) -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Sosyal medya paylaşım önizlemesi -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Tolga Oto Boya">
+  <meta property="og:title" content="Tolga Oto Boya | Profesyonel Araç Boyama &amp; Detay">
+  <meta property="og:description"
+    content="Aydın Efeler'de oto boya, pasta cila, boya koruma ve far temizleme. Hemen arayın: 0505 968 85 09">
+  <meta property="og:url" content="https://tolga-oto-boya-website.vercel.app/">
+  <meta property="og:image" content="https://tolga-oto-boya-website.vercel.app/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap"
     rel="stylesheet">
@@ -63,9 +89,24 @@
       font-size: 2.1rem;
       letter-spacing: 3px;
       color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      line-height: 1;
     }
 
-    .logo span {
+    .logo img {
+      width: 38px;
+      height: 38px;
+      display: block;
+    }
+
+    .logo .logo-text {
+      color: var(--white);
+    }
+
+    .logo .logo-text > span {
       color: var(--red);
     }
 
@@ -173,11 +214,55 @@
       background: linear-gradient(to bottom, transparent, var(--red), transparent);
     }
 
-    .hero-content {
+    .hero-inner {
       position: relative;
       z-index: 2;
-      padding: 5% 8%;
-      max-width: 780px;
+      width: 100%;
+      padding: 60px 8%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 8% 4%;
+      background: radial-gradient(ellipse at center, rgba(204, 0, 0, 0.35) 0%, transparent 70%);
+      filter: blur(30px);
+    }
+
+    .hero-logo {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      animation: heroFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-logo { animation: none; }
+      html { scroll-behavior: auto; }
     }
 
     .hero-badge {
@@ -194,7 +279,7 @@
 
     .hero-title {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(5rem, 12vw, 9.5rem);
+      font-size: clamp(4.5rem, 9vw, 8.5rem);
       line-height: 0.88;
       color: var(--white);
       letter-spacing: 2px;
@@ -454,6 +539,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-auto-rows: 280px;
+      grid-auto-flow: dense;
       gap: 6px;
     }
 
@@ -634,15 +720,16 @@
       transform: translateY(-50%);
       font-family: 'Bebas Neue', sans-serif;
       font-size: 18vw;
-      color: rgba(255, 255, 255, 0.025);
+      color: rgba(255, 255, 255, 0.018);
       line-height: 1;
       pointer-events: none;
+      z-index: 0;
     }
 
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 44px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 44px 56px;
       position: relative;
       z-index: 1;
     }
@@ -1004,6 +1091,23 @@
       .contact-layout {
         grid-template-columns: 1fr;
       }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .hero-logo {
+        max-width: 460px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     @media (max-width: 900px) {
@@ -1027,8 +1131,8 @@
         padding-top: 75px;
       }
 
-      .hero-content {
-        padding: 10% 6% 5%;
+      .hero-inner {
+        padding: 40px 6% 50px;
       }
 
       .gallery-grid {
@@ -1064,18 +1168,71 @@
         font-size: 4rem;
       }
 
+      .hero-badge {
+        letter-spacing: 2px;
+        font-size: 0.72rem;
+      }
+
+      .hero-buttons a {
+        flex: 1 1 100%;
+        text-align: center;
+      }
+
+      .hero-stats {
+        gap: 1rem;
+        justify-content: space-between;
+      }
+
+      .stat-num {
+        font-size: 2.6rem;
+      }
+
+      .stat-label {
+        font-size: 0.68rem;
+        letter-spacing: 1px;
+      }
+
+      .logo {
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+        gap: 9px;
+      }
+
+      .logo img {
+        width: 32px;
+        height: 32px;
+      }
+
       .features-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
       }
 
       .social-row {
         flex-direction: column;
       }
-    }
 
-    @media (max-width: 400px) {
-      .features-grid {
-        grid-template-columns: 1fr;
+      .whatsapp-float,
+      .instagram-float {
+        width: 50px !important;
+        height: 50px !important;
+        right: 16px !important;
+      }
+
+      .whatsapp-float {
+        bottom: 18px !important;
+      }
+
+      .instagram-float {
+        bottom: 78px !important;
+      }
+
+      #backToTop {
+        left: 16px !important;
+        bottom: 18px !important;
+      }
+
+      .map-wrapper {
+        height: 340px;
       }
     }
   </style>
@@ -1085,7 +1242,7 @@
 
   <!-- NAV -->
   <nav>
-    <div class="logo">TOLGA <span>OTO BOYA</span></div>
+    <a href="#hero" class="logo" aria-label="Tolga Oto Boya — Ana sayfa"><img src="icons/favicon.svg" alt="" width="38" height="38"><span class="logo-text">TOLGA <span>OTO BOYA</span></span></a>
     <ul class="nav-links">
       <li><a href="#hizmetler">Hizmetler</a></li>
       <li><a href="#galeri">Galeri</a></li>
@@ -1107,6 +1264,7 @@
   <section id="hero">
     <div class="hero-bg"></div>
     <div class="hero-accent"></div>
+    <div class="hero-inner">
     <div class="hero-content">
       <div class="hero-badge">Profesyonel Araç Boyama &amp; Detay</div>
       <h1 class="hero-title">TOLGA<br><span class="red">OTO</span><br>BOYA</h1>
@@ -1131,6 +1289,10 @@
         </div>
       </div>
     </div>
+    <div class="hero-visual">
+      <img class="hero-logo" src="images/logo.jpg" alt="Tolga Oto Boya logosu" width="690" height="380" fetchpriority="high">
+    </div>
+    </div>
   </section>
 
   <!-- VIDEO SECTION -->
@@ -1145,8 +1307,10 @@
         <video
           controls
           muted
+          playsinline
           preload="metadata"
-          style="width:100%;display:block;max-height:480px;object-fit:cover;"
+          poster="images/video-kapak.jpg"
+          style="width:100%;display:block;max-height:480px;object-fit:cover;background:#000;"
         >
           <source src="videos/tanitim-video-2.mp4" type="video/mp4">
           <source src="videos/tanitim-video-1.mp4" type="video/mp4">
@@ -1250,130 +1414,160 @@
     <div class="gallery-grid">
 
       <div class="gallery-item tall reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-01.jpeg" alt="Pasta Cila Çalışması" loading="lazy">
+        <img src="images/galeri-01.jpeg" alt="Pasta Cila — Mercedes CLA — Ayna Parlaklığı" loading="lazy">
         <div class="gallery-overlay">
           <div><span class="gallery-tag">Pasta Cila</span>
-            <div class="gallery-label">Pasta Cila — Ayna Parlaklığı</div>
+            <div class="gallery-label">Mercedes CLA — Ayna Parlaklığı</div>
           </div>
         </div>
         <div class="gallery-zoom">🔍</div>
       </div>
 
       <div class="gallery-item reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-02.jpeg" alt="Pasta Cila Detay" loading="lazy">
+        <img src="images/galeri-02.jpeg" alt="Pasta Cila — Mercedes CLA — Ön Görünüm" loading="lazy">
         <div class="gallery-overlay">
           <div><span class="gallery-tag">Pasta Cila</span>
-            <div class="gallery-label">Pasta Cila — Derin Detay</div>
+            <div class="gallery-label">Mercedes CLA — Ön Görünüm</div>
           </div>
         </div>
         <div class="gallery-zoom">🔍</div>
       </div>
 
       <div class="gallery-item reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-03.jpeg" alt="Oto Boya Karoser" loading="lazy">
+        <img src="images/galeri-03.jpeg" alt="Oto Boya — Mercedes CLA — Boya Sonrası" loading="lazy">
         <div class="gallery-overlay">
           <div><span class="gallery-tag">Oto Boya</span>
-            <div class="gallery-label">Oto Boya — Tam Karoser</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-04.jpeg" alt="Oto Boya Kapı Boya" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Oto Boya</span>
-            <div class="gallery-label">Oto Boya — Kapı & Tampon</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item wide reveal" data-category="boya-koruma" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-05.jpeg" alt="Boya Koruma PPF" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Boya Koruma</span>
-            <div class="gallery-label">Boya Koruma — PPF Uygulama</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="boya-koruma" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-06.jpeg" alt="Boya Koruma Seramik" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Boya Koruma</span>
-            <div class="gallery-label">Boya Koruma — Seramik</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="far-temizleme" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-08.jpeg" alt="Far Parlatma Sonucu" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Far Temizleme</span>
-            <div class="gallery-label">Far Parlatma — Sonuç</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-09.jpeg" alt="Pasta Cila Atölye" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Pasta Cila</span>
-            <div class="gallery-label">Pasta Cila — Atölye</div>
+            <div class="gallery-label">Mercedes CLA — Boya Sonrası</div>
           </div>
         </div>
         <div class="gallery-zoom">🔍</div>
       </div>
 
       <div class="gallery-item tall reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-10.jpeg" alt="Oto Boya Tam Karoser" loading="lazy">
+        <img src="images/galeri-05.jpeg" alt="Oto Boya — Toyota Corolla — Hasarlı (Öncesi)" loading="lazy">
         <div class="gallery-overlay">
           <div><span class="gallery-tag">Oto Boya</span>
-            <div class="gallery-label">Oto Boya — Tam Araç</div>
+            <div class="gallery-label">Toyota Corolla — Hasarlı (Öncesi)</div>
+          </div>
+        </div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+
+      <div class="gallery-item wide reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
+        <img src="images/galeri-06.jpeg" alt="Oto Boya — Toyota Corolla — Boya Sonrası" loading="lazy">
+        <div class="gallery-overlay">
+          <div><span class="gallery-tag">Oto Boya</span>
+            <div class="gallery-label">Toyota Corolla — Boya Sonrası</div>
           </div>
         </div>
         <div class="gallery-zoom">🔍</div>
       </div>
 
       <div class="gallery-item reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-11.jpeg" alt="Oto Boya Detay" loading="lazy">
+        <img src="images/galeri-04.jpeg" alt="Oto Boya — Mercedes CLA — Arka Görünüm" loading="lazy">
         <div class="gallery-overlay">
           <div><span class="gallery-tag">Oto Boya</span>
-            <div class="gallery-label">Oto Boya — Detay İşlem</div>
+            <div class="gallery-label">Mercedes CLA — Arka Görünüm</div>
+          </div>
+        </div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+
+      <div class="gallery-item tall reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
+        <img src="images/galeri-08.jpeg" alt="Pasta Cila — Mercedes C Serisi — Makine Pastası" loading="lazy">
+        <div class="gallery-overlay">
+          <div><span class="gallery-tag">Pasta Cila</span>
+            <div class="gallery-label">Mercedes C Serisi — Makine Pastası</div>
+          </div>
+        </div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="far-temizleme" onclick="openLightboxSrc(this)">
+        <img src="images/galeri-18.jpeg" alt="Far Temizleme — Toyota Yaris — Parlatılmış Farlar" loading="lazy">
+        <div class="gallery-overlay">
+          <div><span class="gallery-tag">Far Temizleme</span>
+            <div class="gallery-label">Toyota Yaris — Parlatılmış Farlar</div>
+          </div>
+        </div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="far-temizleme" onclick="openLightboxSrc(this)">
+        <img src="images/galeri-19.jpeg" alt="Far Temizleme — Toyota Yaris — Stop Lambası Parlatma" loading="lazy">
+        <div class="gallery-overlay">
+          <div><span class="gallery-tag">Far Temizleme</span>
+            <div class="gallery-label">Toyota Yaris — Stop Lambası Parlatma</div>
+          </div>
+        </div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+
+      <div class="gallery-item wide reveal" data-category="boya-koruma" onclick="openLightboxSrc(this)">
+        <img src="images/galeri-24.jpeg" alt="Boya Koruma — BMW 3 Serisi — Koruma Uygulaması" loading="lazy">
+        <div class="gallery-overlay">
+          <div><span class="gallery-tag">Boya Koruma</span>
+            <div class="gallery-label">BMW 3 Serisi — Koruma Uygulaması</div>
+          </div>
+        </div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
+        <img src="images/galeri-09.jpeg" alt="Pasta Cila — Audi A4 — Pasta Cila Sonrası" loading="lazy">
+        <div class="gallery-overlay">
+          <div><span class="gallery-tag">Pasta Cila</span>
+            <div class="gallery-label">Audi A4 — Pasta Cila Sonrası</div>
+          </div>
+        </div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
+        <img src="images/galeri-10.jpeg" alt="Oto Boya — Audi A4 — Arka Görünüm" loading="lazy">
+        <div class="gallery-overlay">
+          <div><span class="gallery-tag">Oto Boya</span>
+            <div class="gallery-label">Audi A4 — Arka Görünüm</div>
           </div>
         </div>
         <div class="gallery-zoom">🔍</div>
       </div>
 
       <div class="gallery-item reveal" data-category="boya-koruma" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-12.jpeg" alt="Boya Koruma Uygulama" loading="lazy">
+        <img src="images/galeri-12.jpeg" alt="Boya Koruma — Audi A4 — Seramik Kaplama" loading="lazy">
         <div class="gallery-overlay">
           <div><span class="gallery-tag">Boya Koruma</span>
-            <div class="gallery-label">Boya Koruma — PPF Detay</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item wide reveal" data-category="far-temizleme" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-13.jpeg" alt="Far Temizleme Öncesi Sonrası" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Far Temizleme</span>
-            <div class="gallery-label">Far Temizleme — Öncesi / Sonrası</div>
+            <div class="gallery-label">Audi A4 — Seramik Kaplama</div>
           </div>
         </div>
         <div class="gallery-zoom">🔍</div>
       </div>
 
       <div class="gallery-item reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-19.jpeg" alt="Oto Boya Kaput" loading="lazy">
+        <img src="images/galeri-11.jpeg" alt="Oto Boya — Audi A4 — Ön Görünüm" loading="lazy">
         <div class="gallery-overlay">
           <div><span class="gallery-tag">Oto Boya</span>
-            <div class="gallery-label">Oto Boya — Kaput Boya</div>
+            <div class="gallery-label">Audi A4 — Ön Görünüm</div>
+          </div>
+        </div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="boya-koruma" onclick="openLightboxSrc(this)">
+        <img src="images/galeri-17.jpeg" alt="Boya Koruma — Audi A4 — Parlak Yüzey" loading="lazy">
+        <div class="gallery-overlay">
+          <div><span class="gallery-tag">Boya Koruma</span>
+            <div class="gallery-label">Audi A4 — Parlak Yüzey</div>
+          </div>
+        </div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
+        <img src="images/galeri-13.jpeg" alt="Pasta Cila — Audi A4 — Yan Görünüm" loading="lazy">
+        <div class="gallery-overlay">
+          <div><span class="gallery-tag">Pasta Cila</span>
+            <div class="gallery-label">Audi A4 — Yan Görünüm</div>
           </div>
         </div>
         <div class="gallery-zoom">🔍</div>
@@ -1507,7 +1701,7 @@
         <div class="map-wrapper">
           <div class="map-badge">📍 Konumumuz</div>
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3138.5!2d27.8451!3d37.8441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14b921a4c0b7b1e7%3A0x1!2zM8K3U2FuYXlpLCBaZXliZWssIDE1MTguIFNrLiBObzoxNSwgMDkxMDAgRWZlbGVyL0F5ZMSxbg!5e0!3m2!1str!2str!4v1714000000000!5m2!1str!2str"
+            src="https://maps.google.com/maps?q=3.%20Sanayi%2C%20Zeybek%2C%201518.%20Sk.%20No%3A15%2C%2009100%20Efeler%2FAyd%C4%B1n&amp;z=16&amp;hl=tr&amp;output=embed"
             allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Tolga Oto Boya Konum">
           </iframe>
           <a class="map-open-btn" rel="noopener noreferrer"
