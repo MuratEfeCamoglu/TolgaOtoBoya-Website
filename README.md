@@ -24,24 +24,25 @@
 
 ---
 
-## 📋 İçindekiler
+## İçindekiler
 
-- [Canlı Site](#-canlı-site)
-- [Proje Hakkında](#-proje-hakkında)
-- [Tasarım Dili](#-tasarım-dili)
-- [Animasyonlar](#-animasyonlar)
-- [Sayfa Turu](#-sayfa-turu)
-- [Mobil Görünüm](#-mobil-görünüm)
-- [Teknolojiler](#️-teknolojiler)
-- [Proje Yapısı](#-proje-yapısı)
-- [Kurulum](#-kurulum)
-- [Galeriye Yeni Fotoğraf Ekleme](#️-galeriye-yeni-fotoğraf-ekleme)
-- [İletişim](#-iletişim)
-- [Geliştirici](#-geliştirici)
+- [Canlı Site](#canlı-site)
+- [Önizleme](#önizleme)
+- [Proje Hakkında](#proje-hakkında)
+- [Tasarım Dili](#tasarım-dili)
+- [Animasyonlar](#animasyonlar)
+- [Sayfa Turu](#sayfa-turu)
+- [Mobil Görünüm](#mobil-görünüm)
+- [Teknolojiler](#teknolojiler)
+- [Proje Yapısı](#proje-yapısı)
+- [Kurulum](#kurulum)
+- [Galeriye Yeni Fotoğraf Ekleme](#galeriye-yeni-fotoğraf-ekleme)
+- [İletişim](#i̇letişim)
+- [Geliştirici](#geliştirici)
 
 ---
 
-## 🌐 Canlı Site
+## Canlı Site
 
 Site Vercel üzerinde yayında: **[tolga-oto-boya-website.vercel.app](https://tolga-oto-boya-website.vercel.app)**
 
@@ -49,7 +50,25 @@ Site Vercel üzerinde yayında: **[tolga-oto-boya-website.vercel.app](https://to
 
 ---
 
-## 📌 Proje Hakkında
+## Önizleme
+
+Sitenin animasyonlarını görmek için aşağıdaki kayıtlara göz atın.
+
+**Açılış:** Başlık yükselir, fırça darbesi çizilir, sayaçlar artar, logo kartı fareyle eğilir.
+
+![Açılış animasyonu](docs/demo/giris.gif)
+
+**Hizmet kartelası ve galeri filtresi:** Üzerine gelinen renk şeridi genişler; filtre değişince fotoğraflar yeni yerlerine kayar.
+
+![Hizmet kartelası ve galeri filtresi](docs/demo/hizmetler-galeri.gif)
+
+**Mobil:** Menü sağ üstten daire şeklinde açılır.
+
+<p align="center"><img src="docs/demo/mobil.gif" width="300" alt="Mobil menü animasyonu"></p>
+
+---
+
+## Proje Hakkında
 
 **Tolga Oto Boya**, 10 yılı aşkın deneyimiyle Aydın'da oto boya, pasta cila, boya koruma ve far temizleme hizmeti veren bir atölyedir. Bu site; hizmetleri, atölyede yapılmış gerçek işlerin fotoğraflarını, tanıtım videosunu ve iletişim kanallarını tek sayfada toplar.
 
@@ -59,7 +78,7 @@ Site Vercel üzerinde yayında: **[tolga-oto-boya-website.vercel.app](https://to
 
 ---
 
-## 🎨 Tasarım Dili
+## Tasarım Dili
 
 Tasarım, bir boya atölyesinin kendi dünyasından ilham alır: **astar grisi** bir zemin, **şeker kırmızısı** marka rengi ve parlak vernik yüzeylerinde kayan ışık.
 
@@ -78,7 +97,7 @@ Tasarım, bir boya atölyesinin kendi dünyasından ilham alır: **astar grisi**
 
 ---
 
-## ✨ Animasyonlar
+## Animasyonlar
 
 | Animasyon | Nerede | Açıklama |
 |-----------|--------|----------|
@@ -102,7 +121,7 @@ Animasyonların tamamı CSS ve tarayıcının kendi API'leri (IntersectionObserv
 
 ---
 
-## 🧭 Sayfa Turu
+## Sayfa Turu
 
 ### 1. Giriş — `#hero`
 
@@ -156,7 +175,7 @@ Büyük çizgisel "Tolga Oto Boya" yazısı, telif satırı (yıl otomatik günc
 
 ---
 
-## 📱 Mobil Görünüm
+## Mobil Görünüm
 
 Telefonda logo kartı başlığın üstüne geçer, menü tam ekran koyu bir panele dönüşür, hizmet şeritleri ve galeri tek sütuna iner.
 
@@ -166,7 +185,7 @@ Telefonda logo kartı başlığın üstüne geçer, menü tam ekran koyu bir pan
 
 ---
 
-## 🛠️ Teknolojiler
+## Teknolojiler
 
 | Teknoloji | Kullanım |
 |-----------|----------|
@@ -181,7 +200,7 @@ Telefonda logo kartı başlığın üstüne geçer, menü tam ekran koyu bir pan
 
 ---
 
-## 📁 Proje Yapısı
+## Proje Yapısı
 
 ```
 TolgaOtoBoya-Website/
@@ -207,13 +226,15 @@ TolgaOtoBoya-Website/
 │   ├── tanitim-video-2.mp4 # Ana kaynak
 │   └── tanitim-video-1.mp4 # Yedek kaynak
 │
-├── docs/screenshots/       # README ekran görüntüleri
+├── docs/
+│   ├── screenshots/        # README ekran görüntüleri
+│   └── demo/               # README animasyon kayıtları (GIF)
 └── tolga oto boya.txt      # İlk proje istek notları
 ```
 
 ---
 
-## 🚀 Kurulum
+## Kurulum
 
 Kurulacak bağımlılık veya build adımı **yoktur**.
 
@@ -229,7 +250,7 @@ Ardından `index.html` dosyasını tarayıcıda açın ya da VS Code **Live Serv
 
 ---
 
-## 🖼️ Galeriye Yeni Fotoğraf Ekleme
+## Galeriye Yeni Fotoğraf Ekleme
 
 1. Fotoğrafı `images/` klasörüne kopyalayın (ör. `images/galeri-25.jpeg`).
 2. `index.html` içinde `<div class="gallery-grid" id="gallery">` bloğuna şu kalıbı ekleyin:
@@ -247,7 +268,7 @@ Ardından `index.html` dosyasını tarayıcıda açın ya da VS Code **Live Serv
 
 ---
 
-## 📞 İletişim
+## İletişim
 
 | Kanal | Bilgi |
 |-------|-------|
@@ -260,12 +281,12 @@ Ardından `index.html` dosyasını tarayıcıda açın ya da VS Code **Live Serv
 
 ---
 
-## 👨‍💻 Geliştirici
+## Geliştirici
 
 Bu proje **[MuratEfeCamoglu](https://github.com/MuratEfeCamoglu)** tarafından geliştirilmiştir.
 
 ---
 
-## 📄 Lisans
+## Lisans
 
 Bu proje özel kullanım amaçlıdır. Tüm hakları saklıdır © 2026 Tolga Oto Boya — Efeler / Aydın.
