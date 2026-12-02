@@ -7,7 +7,7 @@
   <title>Tolga Oto Boya | Profesyonel Araç Boyama &amp; Detay — Efeler / Aydın</title>
   <meta name="description"
     content="Tolga Oto Boya — Aydın Efeler 3. Sanayi'de profesyonel oto boya, pasta cila, boya koruma (seramik, PPF) ve far temizleme hizmetleri. 10+ yıl deneyim.">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#e9eaec">
   <link rel="canonical" href="https://tolga-oto-boya-website.vercel.app/">
 
   <!-- Site simgeleri (favicon) -->
@@ -32,23 +32,33 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+
   <style>
+    /* ============ RENK & ÖLÇÜ DEĞİŞKENLERİ ============ */
     :root {
-      --red: #cc0000;
-      --red-dark: #990000;
-      --black: #0a0a0a;
-      --dark: #111111;
-      --dark2: #1a1a1a;
-      --dark3: #222222;
-      --silver-dark: #999;
-      --white: #f5f5f5;
-      --text: #d0d0d0;
+      --primer: #e9eaec;      /* astar grisi — sayfa zemini */
+      --paper: #f7f7f8;       /* açık panel */
+      --ink: #15171a;         /* grafit — ana metin */
+      --ink-2: #555a62;       /* ikincil metin */
+      --line: rgba(21, 23, 26, 0.12);
+      --red: #d7141f;         /* şeker kırmızı — marka rengi */
+      --lacquer: #0e1013;     /* koyu lak — koyu bölümler */
+      --silver: #a8adb4;
+      --amber: #f2c14e;       /* far ışığı */
+
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 28px;
+      --pill: 999px;
+
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --wrap: min(1240px, 100% - 2 * clamp(20px, 5vw, 64px));
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -56,1890 +66,2354 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 84px;
     }
 
     body {
-      font-family: 'Barlow', sans-serif;
-      background: var(--black);
-      color: var(--text);
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      background: var(--primer);
+      color: var(--ink);
       overflow-x: hidden;
-      font-size: 18px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* NAV */
-    nav {
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      width: var(--wrap);
+      margin-inline: auto;
+    }
+
+    .display {
+      font-stretch: 125%;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 0.92;
+    }
+
+    h2.display {
+      font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      color: var(--ink-2);
+      max-width: 52ch;
+      margin-top: 18px;
+    }
+
+    .section {
+      padding: clamp(80px, 11vw, 150px) 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(40px, 6vw, 72px);
+    }
+
+    /* ============ BUTONLAR ============ */
+    .btn {
+      --bg: var(--ink);
+      --fg: #fff;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 28px;
+      border-radius: var(--pill);
+      background: var(--bg);
+      color: var(--fg);
+      font: inherit;
+      font-weight: 650;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: 1.5px solid var(--bg);
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      transition: color .4s var(--ease), border-color .4s var(--ease);
+    }
+
+    /* Butonun içini alttan yukarı "boyayan" katman */
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--red);
+      transform: translateY(101%);
+      border-radius: inherit;
+      transition: transform .5s var(--ease);
+    }
+
+    .btn:hover::before {
+      transform: translateY(0);
+    }
+
+    .btn:hover {
+      border-color: var(--red);
+    }
+
+    .btn-red {
+      --bg: var(--red);
+    }
+
+    .btn-red::before {
+      background: var(--ink);
+    }
+
+    .btn-red:hover {
+      border-color: var(--ink);
+    }
+
+    .btn-ghost {
+      --bg: transparent;
+      --fg: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      color: #fff;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ============ ÜST MENÜ ============ */
+    .nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      inset: 0 0 auto 0;
       z-index: 1000;
-      background: rgba(10, 10, 10, 0.94);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(204, 0, 0, 0.35);
-      padding: 0 5%;
+      transition: background .4s var(--ease), box-shadow .4s var(--ease), transform .5s var(--ease);
+    }
+
+    .nav.scrolled {
+      background: rgba(233, 234, 236, 0.82);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4);
+      backdrop-filter: blur(14px) saturate(1.4);
+      box-shadow: 0 1px 0 var(--line);
+    }
+
+    .nav.hidden {
+      transform: translateY(-100%);
+    }
+
+    .menu-open .nav {
+      background: transparent;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .nav-inner {
+      width: var(--wrap);
+      margin-inline: auto;
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 75px;
     }
 
-    .logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.1rem;
-      letter-spacing: 3px;
-      color: var(--white);
-      text-decoration: none;
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      line-height: 1;
+      text-decoration: none;
+      font-stretch: 112%;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 1002;
     }
 
-    .logo img {
-      width: 38px;
-      height: 38px;
-      display: block;
+    .brand img {
+      width: 36px;
+      height: 36px;
+      transition: transform .6s var(--ease);
     }
 
-    .logo .logo-text {
-      color: var(--white);
+    .brand:hover img {
+      transform: rotate(-12deg) scale(1.08);
     }
 
-    .logo .logo-text > span {
-      color: var(--red);
+    .menu-open .brand {
+      color: #fff;
     }
 
     .nav-links {
       display: flex;
-      gap: 2.2rem;
+      align-items: center;
+      gap: 6px;
       list-style: none;
     }
 
-    .nav-links a {
-      color: var(--silver-dark);
+    .nav-links a:not(.btn) {
+      position: relative;
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      transition: color 0.3s;
+      font-weight: 550;
+      font-size: 0.96rem;
+      padding: 8px 14px;
+      color: var(--ink-2);
+      transition: color .3s;
     }
 
-    .nav-links a:hover {
-      color: var(--red);
-    }
-
-    .nav-cta {
+    .nav-links a:not(.btn)::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 2px;
+      height: 2px;
       background: var(--red);
-      color: white !important;
-      padding: 10px 24px;
       border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .45s var(--ease);
     }
 
-    .nav-cta:hover {
-      background: var(--red-dark) !important;
+    .nav-links a:not(.btn):hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+
+    .nav-links a:not(.btn):hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-links .btn {
+      padding: 11px 22px;
+      margin-left: 10px;
     }
 
     .hamburger {
       display: none;
-      flex-direction: column;
-      gap: 5px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      background: transparent;
       cursor: pointer;
-      background: none;
-      border: none;
+      position: relative;
+      z-index: 1002;
     }
 
     .hamburger span {
-      display: block;
-      width: 27px;
+      position: absolute;
+      left: 13px;
+      right: 13px;
       height: 2px;
-      background: var(--white);
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform .45s var(--ease), top .45s var(--ease), background .3s;
     }
 
+    .hamburger span:nth-child(1) { top: 18px; }
+    .hamburger span:nth-child(2) { top: 26px; }
+
+    .menu-open .hamburger span { background: #fff; }
+    .menu-open .hamburger { border-color: rgba(255, 255, 255, .25); }
+    .menu-open .hamburger span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+    .menu-open .hamburger span:nth-child(2) { top: 22px; transform: rotate(-45deg); }
+
+    /* Mobil menü sağ üstten daire şeklinde açılır */
     .mobile-menu {
-      display: none;
       position: fixed;
-      top: 75px;
-      left: 0;
-      right: 0;
-      background: rgba(10, 10, 10, 0.98);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      padding: 30px 8%;
-      border-bottom: 1px solid rgba(204, 0, 0, 0.3);
-      z-index: 999;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .mobile-menu.open {
-      display: flex;
-    }
-
-    .mobile-menu a {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 18px;
-    }
-
-    /* HERO */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      background: var(--black);
-      padding-top: 75px;
-    }
-
-    .hero-bg {
-      position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(204, 0, 0, 0.13) 0%, transparent 70%), repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(255, 255, 255, 0.015) 80px, rgba(255, 255, 255, 0.015) 81px);
+      z-index: 999;
+      background: var(--lacquer);
+      color: #fff;
+      padding: 110px clamp(20px, 6vw, 48px) 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      clip-path: circle(0 at calc(100% - 46px) 38px);
+      transition: clip-path .7s var(--ease), visibility 0s .7s;
+      visibility: hidden;
     }
 
-    .hero-accent {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: linear-gradient(to bottom, transparent, var(--red), transparent);
+    .menu-open .mobile-menu {
+      clip-path: circle(150% at calc(100% - 46px) 38px);
+      visibility: visible;
+      transition: clip-path .7s var(--ease);
     }
 
-    .hero-inner {
+    .mobile-menu > a {
+      text-decoration: none;
+      font-stretch: 125%;
+      font-weight: 800;
+      font-size: clamp(2rem, 9vw, 3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .5s var(--ease), transform .6s var(--ease), color .3s;
+    }
+
+    .mobile-menu > a:hover { color: var(--red); }
+
+    .menu-open .mobile-menu > a {
+      opacity: 1;
+      transform: none;
+    }
+
+    .menu-open .mobile-menu > a:nth-child(1) { transition-delay: .15s; }
+    .menu-open .mobile-menu > a:nth-child(2) { transition-delay: .2s; }
+    .menu-open .mobile-menu > a:nth-child(3) { transition-delay: .25s; }
+    .menu-open .mobile-menu > a:nth-child(4) { transition-delay: .3s; }
+    .menu-open .mobile-menu > a:nth-child(5) { transition-delay: .35s; }
+
+    .menu-foot {
+      margin-top: auto;
+      font-size: 1rem;
+      color: var(--silver);
+      line-height: 1.7;
+    }
+
+    .menu-foot a {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* ============ GİRİŞ (HERO) ============ */
+    #hero {
       position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 60px 8%;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 48px;
-      align-items: center;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 120px;
+      overflow: hidden;
+      isolation: isolate;
     }
 
-    .hero-content {
-      max-width: 680px;
+    .hero-grid {
+      width: var(--wrap);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: center;
+      gap: clamp(32px, 5vw, 72px);
+      padding-bottom: 56px;
+    }
+
+    .hero-title {
+      font-size: clamp(3.4rem, 9.2vw, 8.4rem);
+    }
+
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+
+    .hero-title .line > span {
+      display: block;
+      transform: translateY(105%);
+      animation: rise 1.1s var(--ease) forwards;
+    }
+
+    .hero-title .line:nth-child(2) > span { animation-delay: .12s; }
+
+    @keyframes rise {
+      to { transform: none; }
+    }
+
+    /* Başlığın altında kendini çizen fırça darbesi */
+    .stroke {
+      display: block;
+      width: min(92%, 640px);
+      height: 34px;
+      margin-top: 2px;
+      overflow: visible;
+    }
+
+    .stroke path {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw 1.2s .75s var(--ease) forwards;
+    }
+
+    @keyframes draw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+      color: var(--ink-2);
+      max-width: 46ch;
+      margin: 26px 0 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp .9s var(--ease) forwards;
+      animation-delay: var(--d, .9s);
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: none; }
+    }
+
+    .hero-facts {
+      display: flex;
+      gap: clamp(24px, 4vw, 56px);
+      margin-top: 52px;
+      flex-wrap: wrap;
+    }
+
+    .fact b {
+      display: block;
+      font-stretch: 125%;
+      font-weight: 800;
+      font-size: clamp(2rem, 3.4vw, 2.8rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fact span {
+      font-size: 0.92rem;
+      color: var(--ink-2);
     }
 
     .hero-visual {
       position: relative;
-      display: flex;
-      justify-content: center;
+      perspective: 1200px;
+      opacity: 0;
+      animation: cardIn 1.4s .35s var(--ease) forwards;
     }
 
-    .hero-visual::before {
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateX(60px) rotate(4deg); filter: blur(12px); }
+      to { opacity: 1; transform: none; filter: none; }
+    }
+
+    .logo-card {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: var(--lacquer);
+      box-shadow: 0 50px 90px -40px rgba(14, 16, 19, .55), 0 18px 40px -20px rgba(215, 20, 31, .35);
+      transition: transform .6s var(--ease);
+      will-change: transform;
+    }
+
+    .logo-card img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Vernik parlaması — boyalı yüzeyde kayan ışık */
+    .sheen::after {
       content: '';
       position: absolute;
-      inset: 8% 4%;
-      background: radial-gradient(ellipse at center, rgba(204, 0, 0, 0.35) 0%, transparent 70%);
-      filter: blur(30px);
+      top: -20%;
+      bottom: -20%;
+      left: -60%;
+      width: 40%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35) 45%, rgba(255, 255, 255, .08) 55%, transparent);
+      transform: skewX(-18deg);
+      pointer-events: none;
+      z-index: 1;
     }
 
-    .hero-logo {
-      position: relative;
-      width: 100%;
-      max-width: 600px;
-      height: auto;
-      display: block;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-      animation: heroFloat 6s ease-in-out infinite;
+    .logo-card.sheen::after {
+      animation: sheen 5.5s 1.8s var(--ease) infinite;
     }
 
-    @keyframes heroFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+    @keyframes sheen {
+      0% { transform: skewX(-18deg) translateX(0); }
+      35%, 100% { transform: skewX(-18deg) translateX(480%); }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .hero-logo { animation: none; }
-      html { scroll-behavior: auto; }
+    @keyframes sheenOnce {
+      from { transform: skewX(-18deg) translateX(0); }
+      to { transform: skewX(-18deg) translateX(480%); }
     }
 
     .hero-badge {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--red);
-      border: 1px solid var(--red);
-      padding: 7px 16px;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(4.5rem, 9vw, 8.5rem);
-      line-height: 0.88;
-      color: var(--white);
-      letter-spacing: 2px;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-title .red {
-      color: var(--red);
-    }
-
-    .hero-sub {
-      font-size: 1.2rem;
-      font-weight: 400;
-      color: var(--silver-dark);
-      line-height: 1.85;
-      max-width: 540px;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: var(--red);
-      color: white;
-      text-decoration: none;
-      padding: 16px 36px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: all 0.3s;
-      border: 2px solid var(--red);
-    }
-
-    .btn-primary:hover {
-      background: transparent;
-      color: var(--red);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--white);
-      text-decoration: none;
-      padding: 16px 36px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      transition: all 0.3s;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--white);
-    }
-
-    .hero-stats {
-      position: static;
-      display: flex;
-      gap: 3rem;
+      position: absolute;
+      left: -22px;
+      bottom: -26px;
       z-index: 2;
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255,255,255,0.1);
+      background: var(--paper);
+      border-radius: var(--r-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 20px 40px -20px rgba(14, 16, 19, .4);
+      font-size: 0.92rem;
+      line-height: 1.35;
+      animation: bob 5s ease-in-out infinite;
     }
 
-    .stat-item {
-      text-align: center;
+    .hero-badge .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22b35e;
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
     }
 
-    .stat-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 3.5rem;
-      color: var(--red);
-      line-height: 1;
+    .hero-badge.closed .dot {
+      background: var(--silver);
+      animation: none;
     }
 
-    .stat-label {
-      font-size: 0.78rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--silver-dark);
-      margin-top: 5px;
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 179, 94, .6); }
+      70% { box-shadow: 0 0 0 10px rgba(34, 179, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 179, 94, 0); }
     }
 
-    /* SECTIONS */
-    section {
-      padding: 100px 8%;
+    @keyframes bob {
+      50% { transform: translateY(-8px); }
     }
 
-    .section-header {
-      margin-bottom: 65px;
+    /* Arka planda süzülen boya lekeleri */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: -1;
     }
 
-    .section-tag {
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--red);
+    .blob-a {
+      width: 46vw;
+      height: 46vw;
+      right: -12vw;
+      top: -10vw;
+      background: radial-gradient(circle, rgba(215, 20, 31, .22), transparent 65%);
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .blob-b {
+      width: 30vw;
+      height: 30vw;
+      left: -10vw;
+      bottom: -8vw;
+      background: radial-gradient(circle, rgba(168, 173, 180, .5), transparent 65%);
+      animation: drift 20s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      to { transform: translate(-6vw, 5vw) scale(1.15); }
+    }
+
+    /* ============ KAYAN YAZI BANDI ============ */
+    .marquee {
+      background: var(--red);
+      color: #fff;
+      overflow: hidden;
+      padding: 20px 0;
+      transform: rotate(-1.4deg) scale(1.03);
       margin-bottom: 14px;
     }
 
-    .section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3rem, 6vw, 5rem);
-      color: var(--white);
-      letter-spacing: 2px;
-      line-height: 1;
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
     }
 
-    .section-title span {
-      color: var(--red);
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
     }
 
-    .section-line {
-      width: 60px;
-      height: 3px;
-      background: var(--red);
-      margin-top: 18px;
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      padding-right: 34px;
+      font-stretch: 125%;
+      font-weight: 800;
+      font-size: clamp(1.4rem, 3vw, 2.3rem);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
-    /* SERVICES */
+    .marquee-group svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .marquee-group .outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px #fff;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    /* ============ HİZMETLER — BOYA KARTELASI ============ */
     #hizmetler {
-      background: var(--dark);
+      background: var(--paper);
     }
 
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 2px;
+    .swatches {
+      display: flex;
+      gap: 12px;
+      height: 540px;
     }
 
-    .service-card {
-      background: var(--dark2);
-      padding: 44px 34px;
+    .swatch {
+      --chip: var(--red);
+      --on: #fff;
       position: relative;
+      flex: 1;
+      min-width: 0;
+      border-radius: var(--r-lg);
+      background: var(--chip);
+      color: var(--on);
       overflow: hidden;
-      transition: all 0.4s;
+      cursor: pointer;
+      transition: flex .8s var(--ease), transform .5s var(--ease);
+      outline-offset: 4px;
+    }
+
+    .swatch.is-active {
+      flex: 3.4;
       cursor: default;
     }
 
-    .service-card::before {
-      content: '';
+    .swatch:not(.is-active):hover {
+      transform: translateY(-8px);
+    }
+
+    .swatch-icon {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--red);
-      transform: scaleX(0);
-      transition: transform 0.4s;
-      transform-origin: left;
+      top: 28px;
+      left: 28px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: grid;
+      place-items: center;
+      transition: transform .8s var(--ease);
     }
 
-    .service-card:hover {
-      background: var(--dark3);
-      transform: translateY(-5px);
+    .swatch.is-active .swatch-icon {
+      transform: rotate(-360deg);
     }
 
-    .service-card:hover::before {
-      transform: scaleX(1);
+    .swatch-icon svg {
+      width: 26px;
+      height: 26px;
     }
 
-    .service-icon {
-      font-size: 2.8rem;
-      margin-bottom: 22px;
-      display: block;
-    }
-
-    .service-num {
+    .swatch-tab {
       position: absolute;
-      top: 20px;
-      right: 25px;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 5rem;
-      color: rgba(255, 255, 255, 0.04);
-      line-height: 1;
-    }
-
-    .service-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.75rem;
+      left: 28px;
+      bottom: 28px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-stretch: 125%;
       font-weight: 800;
-      color: var(--white);
-      letter-spacing: 1px;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      transition: opacity .4s var(--ease);
+    }
+
+    .swatch.is-active .swatch-tab {
+      opacity: 0;
+    }
+
+    .swatch-body {
+      position: absolute;
+      left: 28px;
+      bottom: 28px;
+      width: min(480px, calc(100% - 56px));
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .25s, transform .3s;
+      pointer-events: none;
+    }
+
+    .swatch.is-active .swatch-body {
+      opacity: 1;
+      transform: none;
+      transition: opacity .6s .35s var(--ease), transform .8s .35s var(--ease);
+      pointer-events: auto;
+    }
+
+    .swatch-body h3 {
+      font-stretch: 125%;
+      font-weight: 800;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
       margin-bottom: 14px;
-      text-transform: uppercase;
     }
 
-    .service-desc {
-      font-size: 1rem;
-      line-height: 1.8;
-      color: var(--silver-dark);
+    .swatch-body p {
+      opacity: .9;
+      max-width: 42ch;
     }
 
-    .service-features {
-      margin-top: 22px;
+    .swatch-body ul {
       list-style: none;
-    }
-
-    .service-features li {
-      font-size: 0.92rem;
-      color: var(--silver-dark);
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .service-features li::before {
-      content: '▸';
-      color: var(--red);
-      font-size: 0.75rem;
-    }
-
-    /* GALLERY - LIGHTBOX STYLE */
-    #galeri {
-      background: var(--black);
-    }
-
-    .gallery-filter {
-      display: flex;
-      gap: 0.6rem;
       flex-wrap: wrap;
-      margin-bottom: 44px;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .swatch-body li {
+      font-size: 0.88rem;
+      font-weight: 550;
+      padding: 7px 14px;
+      border-radius: var(--pill);
+      border: 1px solid currentColor;
+    }
+
+    .swatch.is-active.sheen::after {
+      animation: sheenOnce 1.4s .2s var(--ease) forwards;
+    }
+
+    .sw-boya { --chip: var(--red); --on: #fff; }
+    .sw-koruma { --chip: #23272d; --on: #fff; }
+    .sw-cila { --chip: linear-gradient(140deg, #e4e6e9, #b9bec5 55%, #dfe2e6); --on: var(--ink); }
+    .sw-far { --chip: var(--amber); --on: var(--ink); }
+
+    .swatch-hint {
+      font-size: 0.95rem;
+      color: var(--ink-2);
+    }
+
+    /* ============ VİDEO ============ */
+    #video {
+      background: var(--lacquer);
+      color: #fff;
+    }
+
+    #video .lead {
+      color: var(--silver);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .video-frame {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 16 / 10;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .checks {
+      list-style: none;
+      display: grid;
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .checks li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      color: #e6e7e9;
+    }
+
+    .checks svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--red);
+    }
+
+    .checks svg path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset .8s var(--ease);
+      transition-delay: calc(var(--d, 0s) + .4s);
+    }
+
+    .in .checks svg path {
+      stroke-dashoffset: 0;
+    }
+
+    /* ============ GALERİ ============ */
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .filter-btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border-radius: var(--pill);
+      border: 1.5px solid var(--line);
       background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: var(--silver-dark);
-      padding: 10px 22px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      color: var(--ink-2);
       cursor: pointer;
-      transition: all 0.3s;
-      font-family: 'Barlow', sans-serif;
+      transition: color .35s, background .35s, border-color .35s, transform .3s var(--ease);
     }
 
-    .filter-btn:hover,
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
     .filter-btn.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: white;
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
     }
 
-    /* MASONRY-STYLE GRID */
+    .filter-btn:active {
+      transform: scale(.95);
+    }
+
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-auto-rows: 280px;
       grid-auto-flow: dense;
-      gap: 6px;
+      gap: 12px;
     }
 
     .gallery-item {
       position: relative;
       overflow: hidden;
-      cursor: pointer;
-      background: var(--dark2);
+      border-radius: var(--r-md);
+      cursor: zoom-in;
+      background: #d5d7da;
     }
 
-    .gallery-item.tall {
-      grid-row: span 2;
+    .gallery-item[hidden] {
+      display: none;
     }
 
-    .gallery-item.wide {
-      grid-column: span 2;
-    }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item.wide { grid-column: span 2; }
 
     .gallery-item img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s ease;
-      filter: brightness(0.82);
+      transform: scale(1.15);
+      transition: transform 1.3s var(--ease);
     }
 
-    .gallery-item:hover img {
-      transform: scale(1.07);
-      filter: brightness(1);
+    .gallery-item.in img {
+      transform: scale(1);
     }
 
-    .gallery-overlay {
+    .gallery-item.in:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item figcaption {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, transparent 50%);
-      opacity: 0;
-      transition: opacity 0.4s;
-      display: flex;
-      align-items: flex-end;
-      padding: 24px;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 2;
+      padding: 12px 16px;
+      border-radius: var(--r-sm);
+      background: rgba(247, 247, 248, .9);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.35;
+      transform: translateY(calc(100% + 16px));
+      transition: transform .55s var(--ease);
     }
 
-    .gallery-item:hover .gallery-overlay {
-      opacity: 1;
-    }
-
-    .gallery-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .gallery-tag {
-      font-size: 0.75rem;
-      color: var(--red);
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    .gallery-item figcaption small {
       display: block;
-      margin-bottom: 5px;
+      color: var(--red);
+      font-weight: 650;
+      font-size: 0.8rem;
+      margin-bottom: 2px;
     }
 
-    .gallery-zoom {
+    .gallery-item:hover figcaption,
+    .gallery-item:focus-visible figcaption {
+      transform: none;
+    }
+
+    .gallery-item.sheen:hover::after {
+      animation: sheenOnce 1.1s var(--ease) forwards;
+    }
+
+    /* Maskeleme bandı çekilir gibi açılan fotoğraf: üstteki örtü yukarı kayar */
+    .clip::before {
+      content: '';
       position: absolute;
-      top: 16px;
-      right: 16px;
-      background: rgba(204, 0, 0, 0.85);
-      color: white;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      opacity: 0;
-      transition: opacity 0.3s;
+      inset: -1px;
+      z-index: 3;
+      background: var(--cover, var(--primer));
+      transform-origin: top;
+      transition: transform 1.1s var(--ease);
+      transition-delay: var(--d, 0s);
+      pointer-events: none;
     }
 
-    .gallery-item:hover .gallery-zoom {
-      opacity: 1;
+    .clip.in::before {
+      transform: scaleY(0);
     }
 
-    /* LIGHTBOX */
+    #video .clip { --cover: var(--lacquer); }
+
+    /* ============ FOTOĞRAF GÖRÜNTÜLEYİCİ ============ */
     .lightbox {
-      display: none;
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(0, 0, 0, 0.96);
+      background: rgba(14, 16, 19, .94);
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .4s var(--ease), visibility .4s;
     }
 
     .lightbox.active {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
     }
 
     .lightbox-inner {
       position: relative;
       max-width: 1100px;
       width: 100%;
+      transform: scale(.92);
+      transition: transform .5s var(--ease);
+    }
+
+    .lightbox.active .lightbox-inner {
+      transform: none;
     }
 
     .lightbox img {
       width: 100%;
-      max-height: 85vh;
+      max-height: 80vh;
       object-fit: contain;
-      display: block;
+      border-radius: var(--r-md);
+      transition: opacity .2s;
     }
 
-    .lightbox-close {
+    .lightbox img.swap {
+      opacity: 0;
+    }
+
+    .lb-btn {
       position: absolute;
-      top: -48px;
-      right: 0;
-      background: none;
-      border: none;
-      color: white;
-      font-size: 2rem;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .lightbox-prev,
-    .lightbox-next {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(204, 0, 0, 0.8);
-      border: none;
-      color: white;
-      width: 48px;
-      height: 48px;
-      font-size: 1.3rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.3s;
-    }
-
-    .lightbox-prev {
-      left: -60px;
-    }
-
-    .lightbox-next {
-      right: -60px;
-    }
-
-    .lightbox-prev:hover,
-    .lightbox-next:hover {
-      background: var(--red-dark);
-    }
-
-    .lightbox-caption {
-      color: var(--silver-dark);
-      font-size: 0.9rem;
-      letter-spacing: 1px;
-      margin-top: 14px;
-      text-align: center;
-    }
-
-    /* WHY US */
-    #neden-biz {
-      background: var(--dark);
-      position: relative;
-      overflow: hidden;
-    }
-
-    #neden-biz::before {
-      content: 'TOLGA';
-      position: absolute;
-      right: -2%;
-      top: 50%;
-      transform: translateY(-50%);
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 18vw;
-      color: rgba(255, 255, 255, 0.018);
-      line-height: 1;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 44px 56px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .feature-item {
-      border-left: 3px solid var(--red);
-      padding-left: 26px;
-    }
-
-    .feature-icon {
-      font-size: 2.3rem;
-      margin-bottom: 14px;
-      display: block;
-    }
-
-    .feature-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--white);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 10px;
-    }
-
-    .feature-desc {
-      font-size: 0.95rem;
-      line-height: 1.8;
-      color: var(--silver-dark);
-    }
-
-    /* CONTACT */
-    #iletisim {
-      background: var(--black);
-    }
-
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 50px;
-      align-items: start;
-    }
-
-    .contact-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .contact-card {
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-      padding: 22px 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      transition: background 0.3s;
-    }
-
-    .contact-card:first-child {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .contact-card.clickable {
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .contact-card.clickable:hover {
-      background: rgba(204, 0, 0, 0.07);
-    }
-
-    .contact-icon {
+      z-index: 2;
       width: 52px;
       height: 52px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, .3);
+      background: rgba(14, 16, 19, .55);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background .3s, border-color .3s, transform .3s var(--ease);
+    }
+
+    .lb-btn:hover {
       background: var(--red);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      flex-shrink: 0;
-      border-radius: 2px;
+      border-color: var(--red);
+      transform: scale(1.08);
     }
 
-    .contact-detail h4 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--silver-dark);
-      margin-bottom: 6px;
+    .lb-btn svg {
+      width: 20px;
+      height: 20px;
     }
 
-    .contact-detail p,
-    .contact-detail .val {
-      color: var(--white);
-      font-size: 1.05rem;
-      font-weight: 600;
-      line-height: 1.6;
-      text-decoration: none;
-      display: block;
+    .lightbox-close { top: -66px; right: 0; }
+    .lightbox-prev { left: -76px; top: 50%; margin-top: -26px; }
+    .lightbox-next { right: -76px; top: 50%; margin-top: -26px; }
+
+    .lightbox-caption {
+      color: #e6e7e9;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.98rem;
     }
 
-    .contact-detail small {
-      font-size: 0.78rem;
-      color: var(--silver-dark);
-      letter-spacing: 1px;
+    .lightbox-count {
+      color: var(--silver);
+      font-variant-numeric: tabular-nums;
+      margin-left: 10px;
     }
 
-    .social-row {
-      display: flex;
-      gap: 12px;
-      margin-top: 24px;
-      flex-wrap: wrap;
+    /* ============ NEDEN BİZ ============ */
+    #neden-biz {
+      background: var(--paper);
     }
 
-    .social-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 20px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      transition: all 0.3s;
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
     }
 
-    .social-btn.instagram {
-      border-color: #c13584;
-    }
-
-    .social-btn.instagram:hover {
-      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-      color: white;
-      border-color: transparent;
-    }
-
-    .social-btn.whatsapp {
-      border-color: #25D366;
-    }
-
-    .social-btn.whatsapp:hover {
-      background: #25D366;
-      color: white;
-      border-color: #25D366;
-    }
-
-    /* MAP - FULL WIDTH */
-    .map-section {
+    .feature {
+      padding: 40px 36px 44px 0;
+      border-bottom: 1px solid var(--line);
       position: relative;
+    }
+
+    .feature:not(:nth-child(3n + 1)) {
+      padding-left: 36px;
+      border-left: 1px solid var(--line);
+    }
+
+    .feature::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -1px;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .7s var(--ease);
+    }
+
+    .feature:hover::before {
+      transform: scaleX(1);
+    }
+
+    .feature svg {
+      width: 40px;
+      height: 40px;
+      color: var(--red);
+      margin-bottom: 22px;
+      transition: transform .5s var(--ease);
+    }
+
+    .feature:hover svg {
+      transform: translateY(-4px) rotate(-6deg);
+    }
+
+    /* Simgeler ekrana girince kendini çizer */
+    .feature svg .draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1.4s var(--ease);
+      transition-delay: calc(var(--d, 0s) + .25s);
+    }
+
+    .feature.in svg .draw {
+      stroke-dashoffset: 0;
+    }
+
+    .feature h3 {
+      font-stretch: 112%;
+      font-weight: 750;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: var(--ink-2);
+      max-width: 34ch;
+    }
+
+    /* ============ İLETİŞİM ============ */
+    .phone-big {
+      display: inline-block;
+      position: relative;
+      text-decoration: none;
+      font-stretch: 125%;
+      font-weight: 800;
+      font-size: clamp(2.3rem, 7.4vw, 6.4rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      transition: color .4s var(--ease);
+    }
+
+    .phone-big::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -12px;
+      height: 6px;
+      border-radius: 6px;
+      background: var(--red);
+      transform: scaleX(.16);
+      transform-origin: left;
+      transition: transform .7s var(--ease);
+    }
+
+    .phone-big:hover {
+      color: var(--red);
+    }
+
+    .phone-big:hover::after {
+      transform: scaleX(1);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(32px, 5vw, 64px);
+      margin-top: clamp(48px, 7vw, 88px);
+      align-items: stretch;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .c-row {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 20px 22px;
+      border-radius: var(--r-md);
+      background: var(--paper);
+      text-decoration: none;
+      transition: transform .45s var(--ease), background .35s, color .35s;
+    }
+
+    a.c-row:hover {
+      transform: translateX(8px);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    a.c-row:hover .c-sub {
+      color: var(--silver);
+    }
+
+    .c-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primer);
+      color: var(--red);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background .35s, color .35s, transform .5s var(--ease);
+    }
+
+    a.c-row:hover .c-ico {
+      background: var(--red);
+      color: #fff;
+      transform: rotate(-10deg);
+    }
+
+    .c-ico svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .c-main {
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .c-sub {
+      display: block;
+      font-weight: 450;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      transition: color .35s;
+    }
+
+    .c-go {
+      margin-left: auto;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      opacity: .4;
+      transition: transform .45s var(--ease), opacity .3s;
+    }
+
+    a.c-row:hover .c-go {
+      transform: translate(3px, -3px);
+      opacity: 1;
     }
 
     .map-wrapper {
       position: relative;
-      width: 100%;
-      height: 420px;
-      border: 2px solid rgba(204, 0, 0, 0.4);
+      border-radius: var(--r-lg);
       overflow: hidden;
+      min-height: 420px;
+      background: #d5d7da;
     }
 
     .map-wrapper iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
-      border: none;
+      border: 0;
+      filter: grayscale(.85) contrast(1.05);
+      transition: filter .6s var(--ease);
     }
 
-    .map-badge {
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 10;
-      background: var(--red);
-      color: white;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 8px 18px;
+    .map-wrapper:hover iframe {
+      filter: none;
     }
 
-    .map-open-btn {
+    .map-pin {
       position: absolute;
-      bottom: 18px;
-      right: 18px;
-      z-index: 10;
-      background: var(--red);
-      color: white;
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 12px 22px;
+      left: 18px;
+      top: 18px;
+      z-index: 2;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--pill);
       display: flex;
       align-items: center;
-      gap: 8px;
-      transition: background 0.3s;
-      border: none;
-      cursor: pointer;
+      gap: 10px;
+      pointer-events: none;
     }
 
-    .map-open-btn:hover {
-      background: var(--red-dark);
-    }
-
-    .map-right {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .info-box {
-      background: var(--dark2);
-      border-top: 3px solid var(--red);
-      padding: 30px;
-    }
-
-    .info-box-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5rem;
-      color: var(--white);
-      letter-spacing: 2px;
-      margin-bottom: 18px;
-    }
-
-    .whatsapp-big {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: #128c4a;
-      padding: 20px 24px;
-      text-decoration: none;
-      transition: background 0.3s;
-    }
-
-    .whatsapp-big:hover {
-      background: #0d6e39;
-    }
-
-    .whatsapp-big-icon {
-      font-size: 2rem;
-    }
-
-    .whatsapp-big-text strong {
-      display: block;
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: white;
-    }
-
-    .whatsapp-big-text small {
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    /* FLOAT */
-    .whatsapp-float {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      z-index: 999;
-      background: #25D366;
-      color: white;
-      width: 60px;
-      height: 60px;
+    .map-pin i {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.7rem;
-      text-decoration: none;
-      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-      transition: transform 0.3s;
+      background: var(--red);
+      animation: pulseRed 1.8s infinite;
     }
 
-    .whatsapp-float:hover {
-      transform: scale(1.12);
+    @keyframes pulseRed {
+      0% { box-shadow: 0 0 0 0 rgba(215, 20, 31, .7); }
+      70% { box-shadow: 0 0 0 9px rgba(215, 20, 31, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(215, 20, 31, 0); }
     }
 
-    /* FOOTER */
+    .map-wrapper .btn {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 2;
+    }
+
+    /* ============ ALT BİLGİ ============ */
     footer {
-      background: var(--dark);
-      border-top: 1px solid rgba(204, 0, 0, 0.3);
-      padding: 44px 8%;
+      background: var(--lacquer);
+      color: #c9ccd1;
+      padding: clamp(60px, 9vw, 110px) 0 28px;
+      overflow: hidden;
+    }
+
+    .foot-word {
+      font-stretch: 125%;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: .85;
+      font-size: clamp(2rem, 9.2vw, 8.4rem);
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, .25);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .foot-word span {
+      display: inline-block;
+      transition: color .5s var(--ease), transform .6s var(--ease), -webkit-text-stroke-color .5s;
+    }
+
+    .foot-word span:hover {
+      color: var(--red);
+      -webkit-text-stroke-color: var(--red);
+      transform: translateY(-8%);
+    }
+
+    .foot-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 20px;
+      margin-top: 48px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      font-size: 0.92rem;
     }
 
-    .footer-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.7rem;
-      color: var(--white);
-      letter-spacing: 3px;
-    }
-
-    .footer-logo span {
-      color: var(--red);
-    }
-
-    .footer-copy {
-      font-size: 0.88rem;
-      color: var(--silver-dark);
-    }
-
-    .footer-social {
+    .foot-social {
       display: flex;
+      gap: 10px;
+    }
+
+    .foot-social a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .18);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      transition: background .3s, border-color .3s, transform .4s var(--ease);
+    }
+
+    .foot-social a:hover {
+      background: var(--red);
+      border-color: var(--red);
+      transform: translateY(-4px);
+    }
+
+    .foot-social svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #8a8f97;
+      text-decoration: none;
+      transition: color .25s;
+    }
+
+    .credit:hover {
+      color: #fff;
+    }
+
+    /* ============ SABİT BUTONLAR ============ */
+    .floats {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 990;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
 
-    .footer-social a {
-      width: 40px;
-      height: 40px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--silver-dark);
-      text-decoration: none;
-      font-size: 1rem;
-      transition: all 0.3s;
+    .float {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 12px 28px -10px rgba(14, 16, 19, .5);
+      transform: scale(0);
+      transition: transform .35s var(--ease);
     }
 
-    .footer-social a:hover {
-      border-color: var(--red);
-      color: var(--red);
+    .floats.visible .float {
+      transform: scale(1);
+      animation: pop .7s var(--ease) backwards;
     }
 
-    /* REVEAL */
+    .floats.visible .float:hover {
+      transform: scale(1.1) rotate(-8deg);
+    }
+
+    .float svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .float-ig {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d 55%, #fcb045);
+      animation-delay: .1s;
+    }
+
+    .float-wa {
+      background: #25d366;
+      animation-delay: 0s;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      70% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    #backToTop {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 990;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--paper);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -12px rgba(14, 16, 19, .45);
+      opacity: 0;
+      transform: translateY(16px) scale(.9);
+      pointer-events: none;
+      transition: opacity .4s var(--ease), transform .4s var(--ease);
+    }
+
+    #backToTop.visible {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    #backToTop .arrow {
+      width: 20px;
+      height: 20px;
+      transition: transform .35s var(--ease);
+    }
+
+    #backToTop:hover .arrow {
+      transform: translateY(-3px);
+    }
+
+    /* Sayfanın ne kadarının okunduğunu gösteren halka */
+    #backToTop .ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    #backToTop .ring circle {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+
+    /* ============ KAYDIRINCA BELİRME ============ */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s, transform 0.7s;
+      transform: translateY(36px);
+      transition: opacity .9s var(--ease), transform 1s var(--ease);
+      transition-delay: var(--d, 0s);
     }
 
-    .reveal.visible {
+    .reveal.in {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
 
-    /* RESPONSIVE */
-    @media (max-width: 1000px) {
-      .lightbox-prev {
-        left: 0;
-      }
+    /* Başlıklar kelime kelime aşağıdan yükselir */
+    .split .w {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding-bottom: .1em;
+      margin-bottom: -.1em;
+    }
 
-      .lightbox-next {
-        right: 0;
-      }
+    .split .w > span {
+      display: inline-block;
+      transform: translateY(110%);
+      transition: transform 1s var(--ease);
+      transition-delay: calc(var(--i) * 70ms);
+    }
 
-      .contact-layout {
+    .split.in .w > span {
+      transform: none;
+    }
+
+    /* ============ DUYARLI TASARIM ============ */
+    @media (max-width: 1100px) {
+      .lightbox-prev { left: 8px; }
+      .lightbox-next { right: 8px; }
+      .lightbox-close { right: 8px; }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+
+      .hero-grid,
+      .video-grid,
+      .contact-grid {
         grid-template-columns: 1fr;
-      }
-
-      .hero-inner {
-        grid-template-columns: 1fr;
-        gap: 36px;
       }
 
       .hero-visual {
         order: -1;
+        max-width: 520px;
+        width: 100%;
+        justify-self: center;
       }
 
-      .hero-logo {
-        max-width: 460px;
+      .hero-badge {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: fit-content;
+        margin: -22px 0 0 16px;
       }
 
-      .features-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .nav-links {
-        display: none;
-      }
-
-      .hamburger {
-        display: flex;
-      }
-
-      .hero-stats {
-        position: static;
-        margin-top: 40px;
-        justify-content: flex-start;
-        gap: 2rem;
-      }
-
-      #hero {
+      .swatches {
         flex-direction: column;
-        padding-top: 75px;
+        height: auto;
       }
 
-      .hero-inner {
-        padding: 40px 6% 50px;
+      .swatch,
+      .swatch.is-active {
+        flex: none;
+        cursor: default;
+      }
+
+      .swatch:not(.is-active):hover {
+        transform: none;
+      }
+
+      .swatch-tab { display: none; }
+
+      .swatch-body,
+      .swatch.is-active .swatch-body {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: auto;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        padding: 108px 26px 30px;
+      }
+
+      .swatch-icon {
+        top: 26px;
+        left: 26px;
       }
 
       .gallery-grid {
         grid-template-columns: 1fr 1fr;
-        grid-auto-rows: 240px;
+        grid-auto-rows: 220px;
       }
 
-      .gallery-item.wide {
-        grid-column: span 1;
+      .features {
+        grid-template-columns: 1fr 1fr;
       }
 
-      .gallery-item.tall {
-        grid-row: span 1;
+      .feature,
+      .feature:not(:nth-child(3n + 1)) {
+        padding: 34px 26px 38px 0;
+        border-left: 0;
       }
 
-      section {
-        padding: 70px 6%;
-      }
-
-      footer {
-        flex-direction: column;
-        text-align: center;
+      .feature:nth-child(2n) {
+        border-left: 1px solid var(--line);
+        padding-left: 26px;
       }
     }
 
     @media (max-width: 600px) {
+      body { font-size: 16px; }
+
       .gallery-grid {
         grid-template-columns: 1fr;
         grid-auto-rows: 260px;
       }
 
-      .hero-title {
-        font-size: 4rem;
+      .gallery-item.wide { grid-column: span 1; }
+      .gallery-item.tall { grid-row: span 1; }
+
+      .gallery-item figcaption { transform: none; }
+
+      .features { grid-template-columns: 1fr; }
+
+      .feature,
+      .feature:not(:nth-child(3n + 1)),
+      .feature:nth-child(2n) {
+        padding: 30px 0 34px;
+        border-left: 0;
       }
 
-      .hero-badge {
-        letter-spacing: 2px;
-        font-size: 0.72rem;
-      }
-
-      .hero-buttons a {
+      .hero-actions .btn {
         flex: 1 1 100%;
-        text-align: center;
+        justify-content: center;
       }
 
-      .hero-stats {
-        gap: 1rem;
+      .hero-facts {
+        gap: 18px;
         justify-content: space-between;
+        margin-top: 40px;
       }
 
-      .stat-num {
-        font-size: 2.6rem;
+      .fact span { font-size: 0.8rem; }
+
+      .float { width: 50px; height: 50px; }
+      .floats { right: 14px; bottom: 14px; gap: 10px; }
+      #backToTop { left: 14px; bottom: 14px; width: 50px; height: 50px; }
+
+      .map-wrapper { min-height: 340px; }
+
+      .c-row { padding: 16px; gap: 14px; }
+
+      .marquee { padding: 14px 0; }
+    }
+
+    /* Hareket azaltma tercihi olan ziyaretçiler için animasyonları kapat */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0s !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0s !important;
       }
 
-      .stat-label {
-        font-size: 0.68rem;
-        letter-spacing: 1px;
-      }
-
-      .logo {
-        font-size: 1.6rem;
-        letter-spacing: 2px;
-        gap: 9px;
-      }
-
-      .logo img {
-        width: 32px;
-        height: 32px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .social-row {
-        flex-direction: column;
-      }
-
-      .whatsapp-float,
-      .instagram-float {
-        width: 50px !important;
-        height: 50px !important;
-        right: 16px !important;
-      }
-
-      .whatsapp-float {
-        bottom: 18px !important;
-      }
-
-      .instagram-float {
-        bottom: 78px !important;
-      }
-
-      #backToTop {
-        left: 16px !important;
-        bottom: 18px !important;
-      }
-
-      .map-wrapper {
-        height: 340px;
-      }
+      html { scroll-behavior: auto; }
+      .marquee-track { animation: none !important; }
+      .sheen::after { display: none; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#hero" class="logo" aria-label="Tolga Oto Boya — Ana sayfa"><img src="icons/favicon.svg" alt="" width="38" height="38"><span class="logo-text">TOLGA <span>OTO BOYA</span></span></a>
-    <ul class="nav-links">
-      <li><a href="#hizmetler">Hizmetler</a></li>
-      <li><a href="#galeri">Galeri</a></li>
-      <li><a href="#video">Video</a></li>
-      <li><a href="#neden-biz">Neden Biz</a></li>
-      <li><a href="#iletisim" class="nav-cta">İletişim</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+  <!-- ÜST MENÜ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="Tolga Oto Boya — Ana sayfa">
+        <img src="icons/favicon.svg" alt="" width="36" height="36">Tolga Oto Boya
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hizmetler">Hizmetler</a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#neden-biz">Neden biz</a></li>
+        <li><a href="#iletisim" class="btn btn-red">İletişim</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menüyü aç" aria-expanded="false"
+        aria-controls="mobileMenu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobil menü">
+    <a href="#hizmetler">Hizmetler</a>
+    <a href="#video">Video</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#neden-biz">Neden biz</a>
+    <a href="#iletisim">İletişim</a>
+    <div class="menu-foot">
+      <a href="tel:+905059688509">0505 968 85 09</a><br>
+      3. Sanayi, Zeybek 1518. Sk. No:15, Efeler / Aydın
+    </div>
   </nav>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#hizmetler" onclick="closeMobile()">Hizmetler</a>
-    <a href="#galeri" onclick="closeMobile()">Galeri</a>
-    <a href="#video" onclick="closeMobile()">Video</a>
-    <a href="#neden-biz" onclick="closeMobile()">Neden Biz</a>
-    <a href="#iletisim" onclick="closeMobile()">İletişim</a>
-  </div>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-accent"></div>
-    <div class="hero-inner">
-    <div class="hero-content">
-      <div class="hero-badge">Profesyonel Araç Boyama &amp; Detay</div>
-      <h1 class="hero-title">TOLGA<br><span class="red">OTO</span><br>BOYA</h1>
-      <p class="hero-sub">Aracınız profesyonel ellerde yeniden doğuyor. Yılların deneyimiyle pasta cila, boya koruma,
-        far temizleme ve oto boyada en yüksek kalite standartlarını sunuyoruz.</p>
-      <div class="hero-buttons">
-        <a href="#iletisim" class="btn-primary">Bize Ulaşın</a>
-        <a href="#galeri" class="btn-secondary">Çalışmalarımız</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-num">500+</div>
-          <div class="stat-label">Mutlu Müşteri</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">10+</div>
-          <div class="stat-label">Yıl Deneyim</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">%100</div>
-          <div class="stat-label">Memnuniyet</div>
-        </div>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <img class="hero-logo" src="images/logo.jpg" alt="Tolga Oto Boya logosu" width="690" height="380" fetchpriority="high">
-    </div>
-    </div>
-  </section>
+  <main>
 
-  <!-- VIDEO SECTION -->
-  <section id="video" style="background:var(--dark);padding:80px 8%;">
-    <div class="section-header reveal">
-      <div class="section-tag">Bizi Tanıyın</div>
-      <h2 class="section-title">TANITIM <span>VİDEOSU</span></h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;">
-      <div style="position:relative;border-radius:4px;border:2px solid rgba(204,0,0,0.4);overflow:hidden;background:#000;">
-        <video
-          controls
-          muted
-          playsinline
-          preload="metadata"
-          poster="images/video-kapak.jpg"
-          style="width:100%;display:block;max-height:480px;object-fit:cover;background:#000;"
-        >
-          <source src="videos/tanitim-video-2.mp4" type="video/mp4">
-          <source src="videos/tanitim-video-1.mp4" type="video/mp4">
-          Tarayıcınız video etiketini desteklemiyor.
-        </video>
-      </div>
-      <div style="color:var(--text);">
-        <div class="section-tag" style="margin-bottom:16px">Profesyonel Oto Boya Hizmetleri</div>
-        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--white);letter-spacing:2px;margin-bottom:18px;line-height:1.1;">ARACINIZI <span style="color:var(--red);">YENİLİYORUZ</span></h3>
-        <p style="font-size:1rem;line-height:1.85;color:#999;margin-bottom:24px;">10 yılı aşkın deneyimimizle her araç için en yüksek kalite standartlarını uyguluyoruz. Tanıtım videomuzu izleyerek atölyemizi ve çalışma sürecimizi yakından tanıyabilirsiniz.</p>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--red);font-size:1.2rem;">✓</span><span>Fabrika kalitesinde boya uygulaması</span></div>
-          <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--red);font-size:1.2rem;">✓</span><span>Seramik & PPF koruma sistemleri</span></div>
-          <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--red);font-size:1.2rem;">✓</span><span>Profesyonel pasta-cila & far temizleme</span></div>
-          <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--red);font-size:1.2rem;">✓</span><span>Söz verilen sürede, garanti ile teslimat</span></div>
-        </div>
-      </div>
-    </div>
-    <style>
-      @media(max-width:768px){#video .reveal>div:first-child,#video .reveal>div:last-child{grid-column:1/-1;}#video .reveal{grid-template-columns:1fr!important;}}
-    </style>
-  </section>
+    <!-- GİRİŞ -->
+    <section id="hero">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
 
-  <!-- SERVICES -->
-  <section id="hizmetler">
-    <div class="section-header reveal">
-      <div class="section-tag">Ne Yapıyoruz</div>
-      <h2 class="section-title">HİZMET<span>LERİMİZ</span></h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="services-grid">
-      <div class="service-card reveal">
-        <span class="service-num">01</span><span class="service-icon">🎨</span>
-        <div class="service-title">Oto Boya</div>
-        <p class="service-desc">Orijinal fabrika kalitesinde boya uygulaması. Kaza, çizik ve yıpranma sonrası aracınızı
-          sıfır haline getiriyoruz.</p>
-        <ul class="service-features">
-          <li>Tam karoser boya</li>
-          <li>Parça boya (kaput, kapı, tampon)</li>
-          <li>Kaporta düzleştirme</li>
-          <li>Orijinal renk eşleştirme</li>
-          <li>UV dayanımlı boya</li>
-        </ul>
-      </div>
-      <div class="service-card reveal">
-        <span class="service-num">02</span><span class="service-icon">🛡️</span>
-        <div class="service-title">Boya Koruma</div>
-        <p class="service-desc">Seramik kaplama ve PPF (Boya Koruma Filmi) ile aracınızın boyasını çevre etkenlerine
-          karşı koruma altına alıyoruz.</p>
-        <ul class="service-features">
-          <li>Seramik kaplama</li>
-          <li>PPF boya koruma filmi</li>
-          <li>Nano teknoloji koruma</li>
-          <li>UV &amp; asit yağmur koruması</li>
-          <li>Uzun süreli parlaklık</li>
-        </ul>
-      </div>
-      <div class="service-card reveal">
-        <span class="service-num">03</span><span class="service-icon">✨</span>
-        <div class="service-title">Pasta Cila</div>
-        <p class="service-desc">Profesyonel pasta ve cila uygulamasıyla ayna parlaklığına ulaşılır, swirl çizikler
-          giderilir.</p>
-        <ul class="service-features">
-          <li>Makine pastası</li>
-          <li>Tek &amp; çift aşamalı polish</li>
-          <li>Swirl çizik giderme</li>
-          <li>Koruyucu cila kaplama</li>
-          <li>İç-dış detay temizlik</li>
-        </ul>
-      </div>
-      <div class="service-card reveal">
-        <span class="service-num">04</span><span class="service-icon">💡</span>
-        <div class="service-title">Far Temizleme</div>
-        <p class="service-desc">Sararmış ve mat hale gelmiş farları profesyonel yöntemlerle şeffaf ve parlak hale
-          getiriyoruz.</p>
-        <ul class="service-features">
-          <li>Mekanik zımpara &amp; polish</li>
-          <li>UV kaplama ile koruma</li>
-          <li>Sararma giderme</li>
-          <li>Far parlatma</li>
-          <li>Uzun süreli şeffaflık</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title display">
+            <span class="line"><span>Tolga</span></span>
+            <span class="line"><span>Oto Boya</span></span>
+          </h1>
+          <svg class="stroke" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M8 22 C 120 8, 260 6, 360 15 S 560 26, 632 11" />
+          </svg>
 
-  <!-- GALLERY -->
-  <section id="galeri">
-    <div class="section-header reveal">
-      <div class="section-tag">Referanslarımız</div>
-      <h2 class="section-title">ÇALIŞMA<span>LARIMIZ</span></h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="gallery-filter reveal">
-      <button class="filter-btn active" data-filter="all">Tümü</button>
-      <button class="filter-btn" data-filter="oto-boya">Oto Boya</button>
-      <button class="filter-btn" data-filter="pasta-cila">Pasta Cila</button>
-      <button class="filter-btn" data-filter="boya-koruma">Boya Koruma</button>
-      <button class="filter-btn" data-filter="far-temizleme">Far Temizleme</button>
-    </div>
-    <div class="gallery-grid">
+          <p class="hero-sub fade-in" style="--d:.95s">
+            Aydın 3. Sanayi'de oto boya, pasta cila, boya koruma ve far temizleme.
+            Aracınızı fabrika parlaklığında teslim ediyoruz.
+          </p>
 
-      <div class="gallery-item tall reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-01.jpeg" alt="Pasta Cila — Mercedes CLA — Ayna Parlaklığı" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Pasta Cila</span>
-            <div class="gallery-label">Mercedes CLA — Ayna Parlaklığı</div>
+          <div class="hero-actions fade-in" style="--d:1.1s">
+            <a href="tel:+905059688509" class="btn btn-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+              Hemen ara
+            </a>
+            <a href="#galeri" class="btn btn-ghost">Çalışmaları gör</a>
+          </div>
+
+          <div class="hero-facts fade-in" style="--d:1.25s">
+            <div class="fact"><b data-count="500" data-suffix="+">500+</b><span>mutlu müşteri</span></div>
+            <div class="fact"><b data-count="10" data-suffix="+">10+</b><span>yıllık deneyim</span></div>
+            <div class="fact"><b data-count="100" data-prefix="%">%100</b><span>memnuniyet</span></div>
           </div>
         </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
 
-      <div class="gallery-item reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-02.jpeg" alt="Pasta Cila — Mercedes CLA — Ön Görünüm" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Pasta Cila</span>
-            <div class="gallery-label">Mercedes CLA — Ön Görünüm</div>
+        <div class="hero-visual" id="heroVisual">
+          <div class="logo-card sheen" id="logoCard">
+            <img src="images/logo.jpg" alt="Tolga Oto Boya logosu" width="690" height="380" fetchpriority="high">
+          </div>
+          <div class="hero-badge" id="openBadge">
+            <span class="dot"></span>
+            <span><b id="openState">Pzt – Cmt açığız</b><br><span id="openHours">08:30 – 19:00</span></span>
           </div>
         </div>
-        <div class="gallery-zoom">🔍</div>
       </div>
 
-      <div class="gallery-item reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-03.jpeg" alt="Oto Boya — Mercedes CLA — Boya Sonrası" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Oto Boya</span>
-            <div class="gallery-label">Mercedes CLA — Boya Sonrası</div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+          <div class="marquee-group">
+            <span>Oto boya</span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+            <span class="outline">Pasta cila</span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+            <span>Boya koruma</span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+            <span class="outline">Far temizleme</span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+            <span>Seramik kaplama</span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+            <span class="outline">PPF</span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
           </div>
         </div>
-        <div class="gallery-zoom">🔍</div>
       </div>
+    </section>
 
-      <div class="gallery-item tall reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-05.jpeg" alt="Oto Boya — Toyota Corolla — Hasarlı (Öncesi)" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Oto Boya</span>
-            <div class="gallery-label">Toyota Corolla — Hasarlı (Öncesi)</div>
+    <!-- HİZMETLER -->
+    <section id="hizmetler" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="display split">Hizmetlerimiz</h2>
+            <p class="lead reveal">Her işte aynı titizlik: doğru renk, kusursuz yüzey, kalıcı parlaklık.</p>
           </div>
+          <p class="swatch-hint reveal" style="--d:.15s">Ayrıntılar için bir renge dokunun.</p>
         </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
 
-      <div class="gallery-item wide reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-06.jpeg" alt="Oto Boya — Toyota Corolla — Boya Sonrası" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Oto Boya</span>
-            <div class="gallery-label">Toyota Corolla — Boya Sonrası</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-04.jpeg" alt="Oto Boya — Mercedes CLA — Arka Görünüm" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Oto Boya</span>
-            <div class="gallery-label">Mercedes CLA — Arka Görünüm</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item tall reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-08.jpeg" alt="Pasta Cila — Mercedes C Serisi — Makine Pastası" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Pasta Cila</span>
-            <div class="gallery-label">Mercedes C Serisi — Makine Pastası</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="far-temizleme" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-18.jpeg" alt="Far Temizleme — Toyota Yaris — Parlatılmış Farlar" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Far Temizleme</span>
-            <div class="gallery-label">Toyota Yaris — Parlatılmış Farlar</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="far-temizleme" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-19.jpeg" alt="Far Temizleme — Toyota Yaris — Stop Lambası Parlatma" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Far Temizleme</span>
-            <div class="gallery-label">Toyota Yaris — Stop Lambası Parlatma</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item wide reveal" data-category="boya-koruma" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-24.jpeg" alt="Boya Koruma — BMW 3 Serisi — Koruma Uygulaması" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Boya Koruma</span>
-            <div class="gallery-label">BMW 3 Serisi — Koruma Uygulaması</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-09.jpeg" alt="Pasta Cila — Audi A4 — Pasta Cila Sonrası" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Pasta Cila</span>
-            <div class="gallery-label">Audi A4 — Pasta Cila Sonrası</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-10.jpeg" alt="Oto Boya — Audi A4 — Arka Görünüm" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Oto Boya</span>
-            <div class="gallery-label">Audi A4 — Arka Görünüm</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="boya-koruma" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-12.jpeg" alt="Boya Koruma — Audi A4 — Seramik Kaplama" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Boya Koruma</span>
-            <div class="gallery-label">Audi A4 — Seramik Kaplama</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="oto-boya" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-11.jpeg" alt="Oto Boya — Audi A4 — Ön Görünüm" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Oto Boya</span>
-            <div class="gallery-label">Audi A4 — Ön Görünüm</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="boya-koruma" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-17.jpeg" alt="Boya Koruma — Audi A4 — Parlak Yüzey" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Boya Koruma</span>
-            <div class="gallery-label">Audi A4 — Parlak Yüzey</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-      <div class="gallery-item reveal" data-category="pasta-cila" onclick="openLightboxSrc(this)">
-        <img src="images/galeri-13.jpeg" alt="Pasta Cila — Audi A4 — Yan Görünüm" loading="lazy">
-        <div class="gallery-overlay">
-          <div><span class="gallery-tag">Pasta Cila</span>
-            <div class="gallery-label">Audi A4 — Yan Görünüm</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">🔍</div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" onclick="closeLightboxOutside(event)">
-    <div class="lightbox-inner">
-      <button class="lightbox-close" aria-label="Kapat" onclick="closeLightbox()">✕</button>
-      <button class="lightbox-prev" aria-label="Önceki" onclick="prevImg()">←</button>
-      <img id="lightboxImg" alt="">
-      <button class="lightbox-next" aria-label="Sonraki" onclick="nextImg()">→</button>
-      <div class="lightbox-caption" id="lightboxCaption"></div>
-    </div>
-  </div>
-
-  <!-- WHY US -->
-  <section id="neden-biz">
-    <div class="section-header reveal">
-      <div class="section-tag">Fark Yaratan</div>
-      <h2 class="section-title">NEDEN <span>BİZ?</span></h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="features-grid">
-      <div class="feature-item reveal"><span class="feature-icon">🏆</span>
-        <div class="feature-title">10+ Yıl Deneyim</div>
-        <p class="feature-desc">Yılların biriktirdiği deneyim ve uzmanlıkla her araca özel çözüm üretiyoruz.</p>
-      </div>
-      <div class="feature-item reveal"><span class="feature-icon">🔬</span>
-        <div class="feature-title">Profesyonel Ekipman</div>
-        <p class="feature-desc">Son teknoloji boya kabinleri ve profesyonel makine parkuruyla fabrika kalitesi
-          sunuyoruz.</p>
-      </div>
-      <div class="feature-item reveal"><span class="feature-icon">🎯</span>
-        <div class="feature-title">Renk Garantisi</div>
-        <p class="feature-desc">Bilgisayar destekli renk eşleştirme sistemiyle orijinal fabrika rengini tutturuyoruz.
-        </p>
-      </div>
-      <div class="feature-item reveal"><span class="feature-icon">⚡</span>
-        <div class="feature-title">Hızlı Teslimat</div>
-        <p class="feature-desc">Zamanınızın değerini biliyoruz. Söz verilen sürede, söz verilen kalitede teslim.</p>
-      </div>
-      <div class="feature-item reveal"><span class="feature-icon">💎</span>
-        <div class="feature-title">Kalite Güvencesi</div>
-        <p class="feature-desc">Her işlemde premium malzeme kullanıyoruz. Memnuniyetiniz bizim önceliğimiz.</p>
-      </div>
-      <div class="feature-item reveal"><span class="feature-icon">📍</span>
-        <div class="feature-title">Aydın 3. Sanayi</div>
-        <p class="feature-desc">Kolay ulaşılabilir konumumuzda, geniş atölyemizde hizmetinizdeyiz.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="iletisim">
-    <div class="section-header reveal">
-      <div class="section-tag">Bize Ulaşın</div>
-      <h2 class="section-title">İLETİ<span>ŞİM</span></h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="contact-layout">
-
-      <!-- LEFT: contact cards -->
-      <div class="reveal">
-        <div class="contact-cards">
-
-          <a class="contact-card clickable" rel="noopener noreferrer"
-            href="https://maps.google.com/?q=3.+Sanayi+Zeybek+1518.+Sk.+No:15+Efeler+Aydin" target="_blank">
-            <div class="contact-icon">📍</div>
-            <div class="contact-detail">
-              <h4>Adres — Yol Tarifi Al</h4>
-              <span class="val">3.Sanayi, Zeybek, 1518. Sk. No:15<br>09100 Efeler / Aydın</span>
-              <small>↗ Google Maps'te aç</small>
+        <div class="swatches reveal" style="--d:.1s" id="swatches">
+          <article class="swatch sw-boya sheen is-active" tabindex="0" aria-expanded="true">
+            <span class="swatch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4l2 3-2 3h-4z"/><path d="M14 7H9a3 3 0 0 0-3 3v1"/><path d="M6 11h3v9H6z"/><path d="M3 5l2 1M3 9l2-1M2 7h2.5"/></svg></span>
+            <span class="swatch-tab">Oto boya</span>
+            <div class="swatch-body">
+              <h3>Oto boya</h3>
+              <p>Kaza, çizik ve yıpranmadan sonra aracınızı orijinal fabrika kalitesinde boyuyoruz.</p>
+              <ul>
+                <li>Tam karoser boya</li>
+                <li>Parça boya (kaput, kapı, tampon)</li>
+                <li>Kaporta düzleştirme</li>
+                <li>Orijinal renk eşleştirme</li>
+                <li>UV dayanımlı boya</li>
+              </ul>
             </div>
-          </a>
+          </article>
 
-          <a class="contact-card clickable" href="tel:+905059688509">
-            <div class="contact-icon">📞</div>
-            <div class="contact-detail">
-              <h4>Telefon</h4>
-              <span class="val">0505 968 85 09</span>
+          <article class="swatch sw-koruma sheen" tabindex="0" aria-expanded="false">
+            <span class="swatch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+            <span class="swatch-tab">Boya koruma</span>
+            <div class="swatch-body">
+              <h3>Boya koruma</h3>
+              <p>Seramik kaplama ve PPF boya koruma filmiyle boyanızı güneşe, taşa ve kimyasallara karşı koruyoruz.</p>
+              <ul>
+                <li>Seramik kaplama</li>
+                <li>PPF boya koruma filmi</li>
+                <li>Nano teknoloji koruma</li>
+                <li>UV ve asit yağmuru koruması</li>
+                <li>Uzun süreli parlaklık</li>
+              </ul>
             </div>
-          </a>
+          </article>
 
-          <a class="contact-card clickable"
-            href="https://wa.me/905059688509?text=Merhaba%2C%20Tolga%20Oto%20Boya%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
-            rel="noopener noreferrer" target="_blank">
-            <div class="contact-icon" style="background:#25D366">💬</div>
-            <div class="contact-detail">
-              <h4>WhatsApp</h4>
-              <span class="val">Mesaj Gönder</span>
+          <article class="swatch sw-cila sheen" tabindex="0" aria-expanded="false">
+            <span class="swatch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+            <span class="swatch-tab">Pasta cila</span>
+            <div class="swatch-body">
+              <h3>Pasta cila</h3>
+              <p>Makine pastası ve cilayla ince çizikleri gideriyor, boyaya ayna gibi bir parlaklık kazandırıyoruz.</p>
+              <ul>
+                <li>Makine pastası</li>
+                <li>Tek ve çift aşamalı polish</li>
+                <li>Swirl çizik giderme</li>
+                <li>Koruyucu cila</li>
+                <li>İç-dış detay temizlik</li>
+              </ul>
             </div>
-          </a>
+          </article>
 
-          <div class="contact-card">
-            <div class="contact-icon">🕐</div>
-            <div class="contact-detail">
-              <h4>Çalışma Saatleri</h4>
-              <span class="val">Pzt – Cmt: 08:30 – 19:00</span>
-              <small>Pazar: Kapalı</small>
+          <article class="swatch sw-far sheen" tabindex="0" aria-expanded="false">
+            <span class="swatch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5C5.5 5 3 8.1 3 12s2.5 7 7 7c1.7 0 2-2.5 2-7s-.3-7-2-7z"/><path d="M15 8h6M15 12h6M15 16h6"/></svg></span>
+            <span class="swatch-tab">Far temizleme</span>
+            <div class="swatch-body">
+              <h3>Far temizleme</h3>
+              <p>Sararmış ve matlaşmış farları zımpara, polish ve UV kaplamayla ilk günkü berraklığına kavuşturuyoruz.</p>
+              <ul>
+                <li>Zımpara ve polish</li>
+                <li>UV koruyucu kaplama</li>
+                <li>Sararma giderme</li>
+                <li>Far parlatma</li>
+                <li>Uzun süreli şeffaflık</li>
+              </ul>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VİDEO -->
+    <section id="video" class="section">
+      <div class="wrap video-grid">
+        <div class="video-frame clip" style="--d:.1s">
+          <video controls muted playsinline preload="metadata" poster="images/video-kapak.jpg">
+            <source src="videos/tanitim-video-2.mp4" type="video/mp4">
+            <source src="videos/tanitim-video-1.mp4" type="video/mp4">
+            Tarayıcınız video oynatmayı desteklemiyor.
+          </video>
+        </div>
+        <div class="reveal" id="videoText">
+          <h2 class="display split">Atölyemizi tanıyın</h2>
+          <p class="lead">Kısa tanıtım videomuzda çalışma sürecimizi ve atölyemizi yakından görebilirsiniz.</p>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 12.5l5 5L20 6.5" /></svg>Fabrika kalitesinde boya uygulaması</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 12.5l5 5L20 6.5" style="--d:.15s" /></svg>Seramik ve PPF koruma sistemleri</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 12.5l5 5L20 6.5" style="--d:.3s" /></svg>Profesyonel pasta cila ve far temizleme</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 12.5l5 5L20 6.5" style="--d:.45s" /></svg>Söz verilen sürede, garantili teslim</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERİ -->
+    <section id="galeri" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="display split">Çalışmalarımız</h2>
+            <p class="lead reveal">Atölyemizde yaptığımız gerçek işler. Büyütmek için fotoğrafa dokunun.</p>
           </div>
-
+          <div class="filters reveal" style="--d:.15s" role="group" aria-label="Galeri filtresi">
+            <button class="filter-btn active" data-filter="all" aria-pressed="true">Tümü</button>
+            <button class="filter-btn" data-filter="oto-boya" aria-pressed="false">Oto boya</button>
+            <button class="filter-btn" data-filter="pasta-cila" aria-pressed="false">Pasta cila</button>
+            <button class="filter-btn" data-filter="boya-koruma" aria-pressed="false">Boya koruma</button>
+            <button class="filter-btn" data-filter="far-temizleme" aria-pressed="false">Far temizleme</button>
+          </div>
         </div>
 
-        <!-- Social -->
-        <div class="social-row" style="margin-top:28px">
-          <a href="https://www.instagram.com/tolga.camoglu" target="_blank" rel="noopener noreferrer"
-            class="social-btn instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
-              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
-            </svg>
-            Instagram'da Takip Et
-          </a>
-          <a href="https://wa.me/905059688509" rel="noopener noreferrer" target="_blank" class="social-btn whatsapp">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.948-1.42A9.956 9.956 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm5.07 13.6c-.21.59-1.24 1.15-1.71 1.22-.47.07-.92.1-3-.84-2.52-1.13-4.14-3.7-4.27-3.87-.12-.17-.98-1.3-.98-2.49 0-1.18.62-1.77.84-2.02.21-.24.47-.3.63-.3h.44c.15 0 .35-.01.54.42.21.47.73 1.79.8 1.93.07.13.11.29.02.47-.1.18-.15.29-.3.45-.15.16-.31.35-.44.47-.14.13-.29.27-.12.54.17.27.75 1.23 1.61 1.99 1.1.98 2.03 1.28 2.32 1.42.29.14.45.12.62-.07.17-.19.73-.85.93-1.14.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.7-.14 1.28z"/>
-            </svg>
-            WhatsApp'tan Yaz
-          </a>
+        <div class="gallery-grid" id="gallery">
+          <figure class="gallery-item tall clip sheen" data-category="pasta-cila">
+            <img src="images/galeri-01.jpeg" alt="Mercedes CLA, pasta cila sonrası ayna parlaklığında" loading="lazy">
+            <figcaption><small>Pasta cila</small>Mercedes CLA, ayna parlaklığında</figcaption>
+          </figure>
+          <figure class="gallery-item clip sheen" data-category="pasta-cila">
+            <img src="images/galeri-02.jpeg" alt="Mercedes CLA, pasta cila sonrası önden görünüm" loading="lazy">
+            <figcaption><small>Pasta cila</small>Mercedes CLA, önden görünüm</figcaption>
+          </figure>
+          <figure class="gallery-item clip sheen" data-category="oto-boya">
+            <img src="images/galeri-03.jpeg" alt="Mercedes CLA, boya sonrası" loading="lazy">
+            <figcaption><small>Oto boya</small>Mercedes CLA, boya sonrası</figcaption>
+          </figure>
+          <figure class="gallery-item tall clip sheen" data-category="oto-boya">
+            <img src="images/galeri-05.jpeg" alt="Toyota Corolla, boya öncesi hasarlı hali" loading="lazy">
+            <figcaption><small>Oto boya</small>Toyota Corolla, işlem öncesi hasar</figcaption>
+          </figure>
+          <figure class="gallery-item wide clip sheen" data-category="oto-boya">
+            <img src="images/galeri-06.jpeg" alt="Toyota Corolla, boya sonrası" loading="lazy">
+            <figcaption><small>Oto boya</small>Toyota Corolla, boya sonrası</figcaption>
+          </figure>
+          <figure class="gallery-item clip sheen" data-category="oto-boya">
+            <img src="images/galeri-04.jpeg" alt="Mercedes CLA, arkadan görünüm" loading="lazy">
+            <figcaption><small>Oto boya</small>Mercedes CLA, arkadan görünüm</figcaption>
+          </figure>
+          <figure class="gallery-item tall clip sheen" data-category="pasta-cila">
+            <img src="images/galeri-08.jpeg" alt="Mercedes C Serisi, makine pastası uygulaması" loading="lazy">
+            <figcaption><small>Pasta cila</small>Mercedes C Serisi, makine pastası</figcaption>
+          </figure>
+          <figure class="gallery-item clip sheen" data-category="far-temizleme">
+            <img src="images/galeri-18.jpeg" alt="Toyota Yaris, parlatılmış farlar" loading="lazy">
+            <figcaption><small>Far temizleme</small>Toyota Yaris, parlatılmış farlar</figcaption>
+          </figure>
+          <figure class="gallery-item clip sheen" data-category="far-temizleme">
+            <img src="images/galeri-19.jpeg" alt="Toyota Yaris, stop lambası parlatma" loading="lazy">
+            <figcaption><small>Far temizleme</small>Toyota Yaris, stop lambası parlatma</figcaption>
+          </figure>
+          <figure class="gallery-item wide clip sheen" data-category="boya-koruma">
+            <img src="images/galeri-24.jpeg" alt="BMW 3 Serisi, boya koruma uygulaması" loading="lazy">
+            <figcaption><small>Boya koruma</small>BMW 3 Serisi, koruma uygulaması</figcaption>
+          </figure>
+          <figure class="gallery-item clip sheen" data-category="pasta-cila">
+            <img src="images/galeri-09.jpeg" alt="Audi A4, pasta cila sonrası" loading="lazy">
+            <figcaption><small>Pasta cila</small>Audi A4, pasta cila sonrası</figcaption>
+          </figure>
+          <figure class="gallery-item clip sheen" data-category="oto-boya">
+            <img src="images/galeri-10.jpeg" alt="Audi A4, arkadan görünüm" loading="lazy">
+            <figcaption><small>Oto boya</small>Audi A4, arkadan görünüm</figcaption>
+          </figure>
+          <figure class="gallery-item clip sheen" data-category="boya-koruma">
+            <img src="images/galeri-12.jpeg" alt="Audi A4, seramik kaplama" loading="lazy">
+            <figcaption><small>Boya koruma</small>Audi A4, seramik kaplama</figcaption>
+          </figure>
+          <figure class="gallery-item clip sheen" data-category="oto-boya">
+            <img src="images/galeri-11.jpeg" alt="Audi A4, önden görünüm" loading="lazy">
+            <figcaption><small>Oto boya</small>Audi A4, önden görünüm</figcaption>
+          </figure>
+          <figure class="gallery-item clip sheen" data-category="boya-koruma">
+            <img src="images/galeri-17.jpeg" alt="Audi A4, parlak yüzey" loading="lazy">
+            <figcaption><small>Boya koruma</small>Audi A4, parlak yüzey</figcaption>
+          </figure>
+          <figure class="gallery-item clip sheen" data-category="pasta-cila">
+            <img src="images/galeri-13.jpeg" alt="Audi A4, yandan görünüm" loading="lazy">
+            <figcaption><small>Pasta cila</small>Audi A4, yandan görünüm</figcaption>
+          </figure>
         </div>
       </div>
+    </section>
 
-      <!-- RIGHT: map -->
-      <div class="reveal">
-        <div class="map-wrapper">
-          <div class="map-badge">📍 Konumumuz</div>
-          <iframe
-            src="https://maps.google.com/maps?q=3.%20Sanayi%2C%20Zeybek%2C%201518.%20Sk.%20No%3A15%2C%2009100%20Efeler%2FAyd%C4%B1n&amp;z=16&amp;hl=tr&amp;output=embed"
-            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Tolga Oto Boya Konum">
-          </iframe>
-          <a class="map-open-btn" rel="noopener noreferrer"
-            href="https://maps.google.com/?q=3.+Sanayi+Zeybek+1518.+Sk.+No:15+Efeler+Aydin" target="_blank">
-            🗺️ Yol Tarifi Al
-          </a>
+    <!-- NEDEN BİZ -->
+    <section id="neden-biz" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="display split">Neden Tolga Oto Boya?</h2>
+            <p class="lead reveal">Aracınızı emanet ettiğiniz yerde aramanız gerekenler.</p>
+          </div>
+        </div>
+
+        <div class="features">
+          <div class="feature reveal">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="draw" pathLength="1" cx="20" cy="16" r="10"/><path class="draw" pathLength="1" d="M14 24l-3 12 9-5 9 5-3-12"/></svg>
+            <h3>10+ yıl deneyim</h3>
+            <p>Yılların birikimiyle her araca ve her hasara özel çözüm üretiyoruz.</p>
+          </div>
+          <div class="feature reveal" style="--d:.1s">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" pathLength="1" d="M6 34h28M10 34V14l10-8 10 8v20"/><path class="draw" pathLength="1" d="M16 34V22h8v12"/></svg>
+            <h3>Profesyonel ekipman</h3>
+            <p>Boya kabini ve profesyonel makinelerle fabrika kalitesinde iş çıkarıyoruz.</p>
+          </div>
+          <div class="feature reveal" style="--d:.2s">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" pathLength="1" d="M20 5a15 15 0 1 0 0 30c2 0 3-1.5 3-3 0-1-.5-1.8-.5-2.8 0-1.6 1.3-2.7 3-2.7H29a6 6 0 0 0 6-6C35 11.5 28.3 5 20 5z"/><circle class="draw" pathLength="1" cx="12" cy="18" r="2"/><circle class="draw" pathLength="1" cx="18" cy="12" r="2"/><circle class="draw" pathLength="1" cx="26" cy="13" r="2"/></svg>
+            <h3>Renk garantisi</h3>
+            <p>Bilgisayar destekli renk eşleştirmeyle orijinal fabrika rengini birebir tutturuyoruz.</p>
+          </div>
+          <div class="feature reveal">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="draw" pathLength="1" cx="20" cy="21" r="14"/><path class="draw" pathLength="1" d="M20 13v8l5 4M16 4h8"/></svg>
+            <h3>Zamanında teslim</h3>
+            <p>Söz verdiğimiz gün, söz verdiğimiz kalitede teslim ediyoruz.</p>
+          </div>
+          <div class="feature reveal" style="--d:.1s">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" pathLength="1" d="M10 6h20l6 9-16 19L4 15z"/><path class="draw" pathLength="1" d="M4 15h32M16 6l-4 9 8 19 8-19-4-9"/></svg>
+            <h3>Kaliteli malzeme</h3>
+            <p>Her işlemde birinci sınıf boya ve koruma ürünleri kullanıyoruz.</p>
+          </div>
+          <div class="feature reveal" style="--d:.2s">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" pathLength="1" d="M20 36s12-10.5 12-20a12 12 0 0 0-24 0c0 9.5 12 20 12 20z"/><circle class="draw" pathLength="1" cx="20" cy="16" r="4"/></svg>
+            <h3>Kolay ulaşım</h3>
+            <p>Aydın 3. Sanayi'deki geniş atölyemize şehrin her yerinden kolayca ulaşabilirsiniz.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- İLETİŞİM -->
+    <section id="iletisim" class="section">
+      <div class="wrap">
+        <h2 class="display split">Bize ulaşın</h2>
+        <p class="lead reveal">Fiyat almak ya da randevu ayarlamak için arayın veya WhatsApp'tan yazın.</p>
 
-  <!-- FOOTER -->
+        <div class="reveal" style="--d:.1s; margin-top: clamp(36px, 5vw, 60px)">
+          <a class="phone-big" href="tel:+905059688509">0505 968 85 09</a>
+        </div>
+
+        <div class="contact-grid">
+          <ul class="contact-list">
+            <li class="reveal">
+              <a class="c-row" href="https://maps.google.com/?q=3.+Sanayi+Zeybek+1518.+Sk.+No:15+Efeler+Aydin" target="_blank" rel="noopener noreferrer">
+                <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg></span>
+                <span class="c-main">3. Sanayi, Zeybek, 1518. Sk. No:15<span class="c-sub">09100 Efeler / Aydın. Yol tarifi için dokunun.</span></span>
+                <svg class="c-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </li>
+            <li class="reveal" style="--d:.08s">
+              <a class="c-row" href="https://wa.me/905059688509?text=Merhaba%2C%20Tolga%20Oto%20Boya%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+                <span class="c-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.948-1.42A9.956 9.956 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm5.07 13.6c-.21.59-1.24 1.15-1.71 1.22-.47.07-.92.1-3-.84-2.52-1.13-4.14-3.7-4.27-3.87-.12-.17-.98-1.3-.98-2.49 0-1.18.62-1.77.84-2.02.21-.24.47-.3.63-.3h.44c.15 0 .35-.01.54.42.21.47.73 1.79.8 1.93.07.13.11.29.02.47-.1.18-.15.29-.3.45-.15.16-.31.35-.44.47-.14.13-.29.27-.12.54.17.27.75 1.23 1.61 1.99 1.1.98 2.03 1.28 2.32 1.42.29.14.45.12.62-.07.17-.19.73-.85.93-1.14.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.7-.14 1.28z"/></svg></span>
+                <span class="c-main">WhatsApp'tan yazın<span class="c-sub">Hazır mesajla sohbet açılır</span></span>
+                <svg class="c-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </li>
+            <li class="reveal" style="--d:.16s">
+              <a class="c-row" href="https://www.instagram.com/tolga.camoglu" target="_blank" rel="noopener noreferrer">
+                <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+                <span class="c-main">@tolga.camoglu<span class="c-sub">Son işlerimizi Instagram'da paylaşıyoruz</span></span>
+                <svg class="c-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </li>
+            <li class="reveal" style="--d:.24s">
+              <div class="c-row">
+                <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span class="c-main">Pazartesi – Cumartesi, 08:30 – 19:00<span class="c-sub">Pazar günleri kapalıyız</span></span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="map-wrapper clip" style="--d:.15s">
+            <span class="map-pin"><i></i>Tolga Oto Boya</span>
+            <iframe
+              src="https://maps.google.com/maps?q=3.%20Sanayi%2C%20Zeybek%2C%201518.%20Sk.%20No%3A15%2C%2009100%20Efeler%2FAyd%C4%B1n&amp;z=16&amp;hl=tr&amp;output=embed"
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Tolga Oto Boya konumu"></iframe>
+            <a class="btn btn-red" href="https://maps.google.com/?q=3.+Sanayi+Zeybek+1518.+Sk.+No:15+Efeler+Aydin" target="_blank" rel="noopener noreferrer">Yol tarifi al</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ALT BİLGİ -->
   <footer>
-    <div class="footer-logo">TOLGA <span>OTO BOYA</span></div>
-    <div class="footer-copy">© <span id="year">2026</span> Tolga Oto Boya — 3.Sanayi, Efeler / Aydın</div>
-    <div class="footer-social">
-      <a href="https://www.instagram.com/tolga.camoglu" target="_blank" rel="noopener noreferrer" title="Instagram">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
-          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-          <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
-        </svg>
-      </a>
-      <a href="https://wa.me/905059688509" target="_blank" rel="noopener noreferrer" title="WhatsApp">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.948-1.42A9.956 9.956 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm5.07 13.6c-.21.59-1.24 1.15-1.71 1.22-.47.07-.92.1-3-.84-2.52-1.13-4.14-3.7-4.27-3.87-.12-.17-.98-1.3-.98-2.49 0-1.18.62-1.77.84-2.02.21-.24.47-.3.63-.3h.44c.15 0 .35-.01.54.42.21.47.73 1.79.8 1.93.07.13.11.29.02.47-.1.18-.15.29-.3.45-.15.16-.31.35-.44.47-.14.13-.29.27-.12.54.17.27.75 1.23 1.61 1.99 1.1.98 2.03 1.28 2.32 1.42.29.14.45.12.62-.07.17-.19.73-.85.93-1.14.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.7-.14 1.28z"/>
-        </svg>
-      </a>
-      <a href="tel:+905059688509" title="Telefon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.4 21 3 12.6 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </a>
+    <div class="wrap">
+      <div class="foot-word" aria-hidden="true" id="footWord">Tolga Oto Boya</div>
+      <div class="foot-row">
+        <span>© <span id="year">2026</span> Tolga Oto Boya, 3. Sanayi, Efeler / Aydın</span>
+        <a class="credit" href="https://github.com/MuratEfeCamoglu" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          Geliştiren: MuratEfeCamoglu
+        </a>
+        <div class="foot-social">
+          <a href="https://www.instagram.com/tolga.camoglu" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://wa.me/905059688509" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.948-1.42A9.956 9.956 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm5.07 13.6c-.21.59-1.24 1.15-1.71 1.22-.47.07-.92.1-3-.84-2.52-1.13-4.14-3.7-4.27-3.87-.12-.17-.98-1.3-.98-2.49 0-1.18.62-1.77.84-2.02.21-.24.47-.3.63-.3h.44c.15 0 .35-.01.54.42.21.47.73 1.79.8 1.93.07.13.11.29.02.47-.1.18-.15.29-.3.45-.15.16-.31.35-.44.47-.14.13-.29.27-.12.54.17.27.75 1.23 1.61 1.99 1.1.98 2.03 1.28 2.32 1.42.29.14.45.12.62-.07.17-.19.73-.85.93-1.14.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.7-.14 1.28z"/></svg></a>
+          <a href="tel:+905059688509" aria-label="Telefon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <!-- DEVELOPER CREDIT -->
-  <div style="background:#050505;border-top:1px solid rgba(255,255,255,0.06);padding:14px 8%;display:flex;align-items:center;justify-content:center;gap:10px;">
-    <span style="color:#444;font-size:0.78rem;letter-spacing:1px;">Developed by</span>
-    <a href="https://github.com/MuratEfeCamoglu" target="_blank" rel="noopener noreferrer"
-      style="display:inline-flex;align-items:center;gap:7px;color:#aaa;text-decoration:none;font-size:0.82rem;font-weight:600;letter-spacing:0.5px;transition:color 0.25s;"
-      onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#aaa'">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
-      </svg>
-      MuratEfeCamoglu
+  <!-- FOTOĞRAF GÖRÜNTÜLEYİCİ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici">
+    <div class="lightbox-inner">
+      <button class="lb-btn lightbox-close" aria-label="Kapat" id="lbClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="lb-btn lightbox-prev" aria-label="Önceki fotoğraf" id="lbPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <img id="lightboxImg" alt="">
+      <button class="lb-btn lightbox-next" aria-label="Sonraki fotoğraf" id="lbNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="lightbox-caption"><span id="lightboxCaption"></span><span class="lightbox-count" id="lightboxCount"></span></div>
+    </div>
+  </div>
+
+  <!-- SABİT INSTAGRAM & WHATSAPP -->
+  <div class="floats" id="floats">
+    <a href="https://www.instagram.com/tolga.camoglu" class="float float-ig" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="white"/></svg>
+    </a>
+    <a href="https://wa.me/905059688509" class="float float-wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.948-1.42A9.956 9.956 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm5.07 13.6c-.21.59-1.24 1.15-1.71 1.22-.47.07-.92.1-3-.84-2.52-1.13-4.14-3.7-4.27-3.87-.12-.17-.98-1.3-.98-2.49 0-1.18.62-1.77.84-2.02.21-.24.47-.3.63-.3h.44c.15 0 .35-.01.54.42.21.47.73 1.79.8 1.93.07.13.11.29.02.47-.1.18-.15.29-.3.45-.15.16-.31.35-.44.47-.14.13-.29.27-.12.54.17.27.75 1.23 1.61 1.99 1.1.98 2.03 1.28 2.32 1.42.29.14.45.12.62-.07.17-.19.73-.85.93-1.14.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.7-.14 1.28z"/></svg>
     </a>
   </div>
 
-  <!-- FLOATING INSTAGRAM -->
-  <a href="https://www.instagram.com/tolga.camoglu" class="instagram-float" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2"/>
-      <circle cx="12" cy="12" r="4" stroke="white" stroke-width="2"/>
-      <circle cx="17.5" cy="6.5" r="1.2" fill="white"/>
-    </svg>
-  </a>
-
-  <!-- FLOATING WHATSAPP -->
-  <a href="https://wa.me/905059688509" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.948-1.42A9.956 9.956 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm5.07 13.6c-.21.59-1.24 1.15-1.71 1.22-.47.07-.92.1-3-.84-2.52-1.13-4.14-3.7-4.27-3.87-.12-.17-.98-1.3-.98-2.49 0-1.18.62-1.77.84-2.02.21-.24.47-.3.63-.3h.44c.15 0 .35-.01.54.42.21.47.73 1.79.8 1.93.07.13.11.29.02.47-.1.18-.15.29-.3.45-.15.16-.31.35-.44.47-.14.13-.29.27-.12.54.17.27.75 1.23 1.61 1.99 1.1.98 2.03 1.28 2.32 1.42.29.14.45.12.62-.07.17-.19.73-.85.93-1.14.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.7-.14 1.28z"/>
-    </svg>
-  </a>
-
-  <!-- BACK TO TOP -->
-  <button id="backToTop" aria-label="Yukarı çık" title="Yukarıya dön"
-    onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <polyline points="18 15 12 9 6 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+  <!-- YUKARI DÖN (kaydırma ilerleme halkası ile) -->
+  <button id="backToTop" aria-label="Sayfanın başına dön">
+    <svg class="ring" viewBox="0 0 56 56"><circle id="ringCircle" cx="28" cy="28" r="26.5" /></svg>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
-  <style>
-    #backToTop {
-      position: fixed;
-      bottom: 28px;
-      left: 28px;
-      right: auto;
-      z-index: 998;
-      background: rgba(30,30,30,0.92);
-      border: 1.5px solid rgba(204,0,0,0.5);
-      color: white;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.35s, transform 0.35s, background 0.25s;
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-    }
-
-    .instagram-float {
-      position: fixed;
-      bottom: 100px;
-      right: 28px;
-      z-index: 999;
-      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
-      color: white;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      box-shadow: 0 4px 20px rgba(131,58,180,0.4);
-      transition: transform 0.3s;
-    }
-    .instagram-float:hover {
-      transform: scale(1.12);
-    }
-    #backToTop.visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    #backToTop:hover {
-      background: var(--red);
-      border-color: var(--red);
-    }
-  </style>
-
   <script>
-    // NAV — hamburger + scroll
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    hamburger.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('open');
-      hamburger.setAttribute('aria-expanded', open);
-      const s = hamburger.querySelectorAll('span');
-      if (open) { s[0].style.transform='rotate(45deg) translate(5px,5px)'; s[1].style.opacity='0'; s[2].style.transform='rotate(-45deg) translate(5px,-5px)'; }
-      else { s[0].style.transform=''; s[1].style.opacity=''; s[2].style.transform=''; }
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+
+    /* ---------- Başlıkları kelime kelime böl ---------- */
+    $$('.split').forEach(el => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.innerHTML = words.map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
     });
-    function closeMobile() {
-      mobileMenu.classList.remove('open');
-      hamburger.setAttribute('aria-expanded','false');
-      hamburger.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity='';});
+
+    /* ---------- Kayan yazı bandını sonsuz döngü için çoğalt ---------- */
+    const track = $('#marqueeTrack');
+    track.appendChild(track.firstElementChild.cloneNode(true));
+
+    /* ---------- Kaydırınca beliren öğeler ---------- */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    $$('.gallery-item').forEach((el, i) => el.style.setProperty('--d', `${(i % 3) * 0.08}s`));
+    $$('.reveal, .split, .clip').forEach(el => io.observe(el));
+
+    /* ---------- Sayaçlar ---------- */
+    const counterIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        counterIO.unobserve(el);
+        if (reduceMotion) return;
+        const end = +el.dataset.count;
+        const pre = el.dataset.prefix || '';
+        const suf = el.dataset.suffix || '';
+        const dur = 1800;
+        const start = performance.now() + 1100;
+        el.textContent = pre + '0' + suf;
+        const tick = now => {
+          const t = Math.min(1, Math.max(0, (now - start) / dur));
+          el.textContent = pre + Math.round(end * (1 - Math.pow(1 - t, 4))) + suf;
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    });
+    $$('[data-count]').forEach(el => counterIO.observe(el));
+
+    /* ---------- Açık / kapalı rozeti (Türkiye saatine göre) ---------- */
+    (function () {
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const open = now.getDay() !== 0 && mins >= 510 && mins < 1140;
+      $('#openState').textContent = open ? 'Şu an açığız' : 'Şu an kapalıyız';
+      $('#openHours').textContent = open ? 'Bugün 19:00\'a kadar' : 'Pzt – Cmt, 08:30 – 19:00';
+      $('#openBadge').classList.toggle('closed', !open);
+    })();
+
+    /* ---------- Logo kartı: imlece göre 3B eğim ---------- */
+    const heroVisual = $('#heroVisual');
+    const logoCard = $('#logoCard');
+    if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+      heroVisual.addEventListener('pointermove', e => {
+        const r = heroVisual.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        logoCard.style.transform = `perspective(1200px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
+      });
+      heroVisual.addEventListener('pointerleave', () => { logoCard.style.transform = ''; });
     }
-    window.addEventListener('scroll', () => {
-      document.querySelector('nav').style.background = window.scrollY > 50 ? 'rgba(10,10,10,0.99)' : 'rgba(10,10,10,0.94)';
-    }, {passive:true});
 
-    // SCROLL REVEAL
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    /* ---------- Menü: kaydırınca arka plan, aşağı inerken gizlen ---------- */
+    const nav = $('#nav');
+    const backToTop = $('#backToTop');
+    const floats = $('#floats');
+    const ring = $('#ringCircle');
+    const ringLen = 2 * Math.PI * 26.5;
+    ring.style.strokeDasharray = ringLen;
+    let lastY = 0;
+    const onScroll = () => {
+      const y = window.scrollY;
+      nav.classList.toggle('scrolled', y > 20);
+      nav.classList.toggle('hidden', y > lastY && y > 500 && !document.body.classList.contains('menu-open'));
+      lastY = y;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      ring.style.strokeDashoffset = ringLen * (1 - (max > 0 ? y / max : 0));
+      backToTop.classList.toggle('visible', y > 400);
+      if (y > innerHeight * 0.6) floats.classList.add('visible');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
-    // GALLERY FILTER — data-category based
-    const allItems = document.querySelectorAll('.gallery-item');
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    // Ekrandaki bölümü menüde işaretle
+    const navLinks = $$('.nav-links a:not(.btn)');
+    const sectionIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[id]').forEach(s => sectionIO.observe(s));
+
+    /* ---------- Mobil menü ---------- */
+    const hamburger = $('#hamburger');
+    const setMenu = open => {
+      document.body.classList.toggle('menu-open', open);
+      hamburger.setAttribute('aria-expanded', open);
+      hamburger.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) nav.classList.remove('hidden');
+    };
+    hamburger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+    $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    /* ---------- Hizmet kartelası ---------- */
+    const swatches = $$('.swatch');
+    const activate = sw => {
+      if (sw.classList.contains('is-active')) return;
+      swatches.forEach(s => {
+        const on = s === sw;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-expanded', on);
+      });
+    };
+    const wide = window.matchMedia('(hover: hover) and (min-width: 961px)');
+    swatches.forEach(sw => {
+      sw.addEventListener('click', () => activate(sw));
+      sw.addEventListener('mouseenter', () => { if (wide.matches) activate(sw); });
+      sw.addEventListener('focus', () => activate(sw));
+      sw.addEventListener('keydown', e => {
+        const i = swatches.indexOf(sw);
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); swatches[(i + 1) % swatches.length].focus(); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); swatches[(i - 1 + swatches.length) % swatches.length].focus(); }
+      });
+    });
+
+    /* ---------- Galeri filtresi (FLIP: kartlar yeni yerlerine kayar) ---------- */
+    const items = $$('.gallery-item');
+    const ease = 'cubic-bezier(.22,1,.36,1)';
+    $$('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        allItems.forEach(item => {
-          const show = filter === 'all' || item.dataset.category === filter;
-          item.style.display = show ? '' : 'none';
+        $$('.filter-btn').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); });
+        const f = btn.dataset.filter;
+        const first = new Map(items.map(it => [it, it.getBoundingClientRect()]));
+        const wasHidden = new Map(items.map(it => [it, it.hidden]));
+        items.forEach(it => { it.hidden = !(f === 'all' || it.dataset.category === f); });
+        items.forEach(it => { if (!it.hidden) it.classList.add('in'); });
+        if (reduceMotion) return;
+        items.forEach(it => {
+          if (it.hidden) return;
+          if (wasHidden.get(it)) {
+            it.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: ease });
+            return;
+          }
+          const a = first.get(it);
+          const b = it.getBoundingClientRect();
+          const dx = a.left - b.left, dy = a.top - b.top;
+          const sx = a.width / b.width, sy = a.height / b.height;
+          if (!dx && !dy && sx === 1 && sy === 1) return;
+          it.animate([
+            { transformOrigin: 'top left', transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+            { transformOrigin: 'top left', transform: 'none' }
+          ], { duration: 700, easing: ease });
         });
       });
     });
 
-    // Galeri öğelerini klavyeyle açılabilir yap
-    allItems.forEach(item => {
-      item.tabIndex = 0;
-      item.setAttribute('role', 'button');
-      item.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightboxSrc(item); }
-      });
-    });
+    /* ---------- Fotoğraf görüntüleyici ---------- */
+    const lb = $('#lightbox');
+    const lbImg = $('#lightboxImg');
+    const lbCap = $('#lightboxCaption');
+    const lbCount = $('#lightboxCount');
+    let current = 0;
+    let lastFocus = null;
+    const visible = () => items.filter(it => !it.hidden);
 
-    // LIGHTBOX
-    let currentIdx = 0;
-
-    function getVisibleImgs() {
-      return [...document.querySelectorAll('.gallery-item')]
-        .filter(i => i.style.display !== 'none')
-        .map(i => i.querySelector('img'));
-    }
-
-    // Tıklanan öğenin kendi img'ini kullanarak lightbox açar
-    function openLightboxSrc(itemEl) {
-      const imgs = getVisibleImgs();
-      const clickedImg = itemEl.querySelector('img');
-      const idx = imgs.indexOf(clickedImg);
-      currentIdx = idx >= 0 ? idx : 0;
-      document.getElementById('lightboxImg').src = clickedImg.src;
-      document.getElementById('lightboxCaption').textContent = clickedImg.alt;
-      document.getElementById('lightbox').classList.add('active');
+    const show = (idx, animate) => {
+      const list = visible();
+      current = (idx + list.length) % list.length;
+      const it = list[current];
+      const img = it.querySelector('img');
+      const apply = () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = it.querySelector('figcaption').lastChild.textContent.trim();
+        lbCount.textContent = `${current + 1} / ${list.length}`;
+        lbImg.classList.remove('swap');
+      };
+      if (animate && !reduceMotion) { lbImg.classList.add('swap'); setTimeout(apply, 180); } else apply();
+    };
+    const openLb = it => {
+      lastFocus = document.activeElement;
+      show(visible().indexOf(it), false);
+      lb.classList.add('active');
       document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('active');
+      $('#lbClose').focus();
+    };
+    const closeLb = () => {
+      lb.classList.remove('active');
       document.body.style.overflow = '';
-    }
-    function closeLightboxOutside(e) { if (e.target === document.getElementById('lightbox')) closeLightbox(); }
-    function stepImg(delta) {
-      const imgs = getVisibleImgs();
-      if (!imgs.length) return;
-      currentIdx = (currentIdx + delta + imgs.length) % imgs.length;
-      document.getElementById('lightboxImg').src = imgs[currentIdx].src;
-      document.getElementById('lightboxCaption').textContent = imgs[currentIdx].alt;
-    }
-    function prevImg() { stepImg(-1); }
-    function nextImg() { stepImg(1); }
+      if (lastFocus) lastFocus.focus();
+    };
+
+    items.forEach(it => {
+      it.tabIndex = 0;
+      it.setAttribute('role', 'button');
+      it.setAttribute('aria-label', it.querySelector('img').alt + ', büyüt');
+      it.addEventListener('click', () => openLb(it));
+      it.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(it); } });
+    });
+    $('#lbClose').addEventListener('click', closeLb);
+    $('#lbPrev').addEventListener('click', () => show(current - 1, true));
+    $('#lbNext').addEventListener('click', () => show(current + 1, true));
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMobile();
-      if (!document.getElementById('lightbox').classList.contains('active')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') prevImg();
-      if (e.key === 'ArrowRight') nextImg();
+      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') show(current - 1, true);
+      if (e.key === 'ArrowRight') show(current + 1, true);
     });
 
-    // Touch swipe for lightbox
-    let touchStartX = 0;
-    document.getElementById('lightbox').addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
-    document.getElementById('lightbox').addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 50) dx < 0 ? nextImg() : prevImg();
-    }, {passive:true});
+    let touchX = 0;
+    lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1), true);
+    }, { passive: true });
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    /* ---------- Alt bilgideki büyük yazıyı harflere böl ---------- */
+    const fw = $('#footWord');
+    fw.innerHTML = [...fw.textContent].map(c => c === ' ' ? ' ' : `<span>${c}</span>`).join('');
 
-    // BACK TO TOP
-    const backToTopBtn = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-      backToTopBtn.classList.toggle('visible', window.scrollY > 400);
-    }, {passive: true});
+    $('#year').textContent = new Date().getFullYear();
   </script>
 </body>
 
