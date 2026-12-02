@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://tolga-oto-boya-website.vercel.app"><b>🌐 Canlı Siteyi Görüntüle → tolga-oto-boya-website.vercel.app</b></a>
+  <a href="https://tolgaotoboya.vercel.app"><b>🌐 Canlı Siteyi Görüntüle → tolgaotoboya.vercel.app</b></a>
 </p>
 
 <p align="center">
-  <a href="https://tolga-oto-boya-website.vercel.app"><img src="https://img.shields.io/badge/Canl%C4%B1_Site-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Canlı Site"></a>
+  <a href="https://tolgaotoboya.vercel.app"><img src="https://img.shields.io/badge/Canl%C4%B1_Site-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Canlı Site"></a>
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
@@ -44,7 +44,7 @@
 
 ## Canlı Site
 
-Site Vercel üzerinde yayında: **[tolga-oto-boya-website.vercel.app](https://tolga-oto-boya-website.vercel.app)**
+Site Vercel üzerinde yayında: **[tolgaotoboya.vercel.app](https://tolgaotoboya.vercel.app)**
 
 `main` dalına gönderilen her değişiklik Vercel tarafından otomatik olarak yeniden yayınlanır.
 
@@ -246,7 +246,7 @@ git clone https://github.com/MuratEfeCamoglu/TolgaOtoBoya-Website.git
 cd TolgaOtoBoya-Website
 ```
 
-Ardından `index.html` dosyasını tarayıcıda açın ya da VS Code **Live Server** eklentisiyle çalıştırın (ayarlarda port 5501). Yayındaki sürüm: **[tolga-oto-boya-website.vercel.app](https://tolga-oto-boya-website.vercel.app)**
+Ardından `index.html` dosyasını tarayıcıda açın ya da VS Code **Live Server** eklentisiyle çalıştırın (ayarlarda port 5501). Yayındaki sürüm: **[tolgaotoboya.vercel.app](https://tolgaotoboya.vercel.app)**
 
 ---
 
@@ -272,7 +272,7 @@ Ardından `index.html` dosyasını tarayıcıda açın ya da VS Code **Live Serv
 
 | Kanal | Bilgi |
 |-------|-------|
-| 🌐 **Web sitesi** | [tolga-oto-boya-website.vercel.app](https://tolga-oto-boya-website.vercel.app) |
+| 🌐 **Web sitesi** | [tolgaotoboya.vercel.app](https://tolgaotoboya.vercel.app) |
 | 📍 **Adres** | [3. Sanayi, Zeybek, 1518. Sk. No:15, 09100 Efeler / Aydın](https://maps.google.com/?q=3.+Sanayi+Zeybek+1518.+Sk.+No:15+Efeler+Aydin) |
 | 📞 **Telefon** | [0505 968 85 09](tel:+905059688509) |
 | 💬 **WhatsApp** | [Mesaj gönder](https://wa.me/905059688509?text=Merhaba%2C%20Tolga%20Oto%20Boya%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.) |
